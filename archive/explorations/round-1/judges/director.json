@@ -1,0 +1,244 @@
+{
+  "scores": [
+    {
+      "id": "place-1",
+      "criterion_scores": [
+        { "criterion": "Time to the work for a hurried reviewer", "score": 8 },
+        { "criterion": "Case-study depth and legibility", "score": 7 },
+        { "criterion": "Memorable sense of the person", "score": 7 },
+        { "criterion": "Would I send it to my team", "score": 6 }
+      ],
+      "overall": 6,
+      "verdict": "Arriving on the pinned strongest case study captioned 'Start here, 6 min read', with the next three standing close, is an excellent first ten seconds inside a genuinely new spatial idea. But everything else costs two taps and re-sorts the whole valley, so after I read one case study the next one is no longer beside me, and by the tenth tap the shifting scene tires and disorients, especially on a phone."
+    },
+    {
+      "id": "place-2",
+      "criterion_scores": [
+        { "criterion": "Time to the work for a hurried reviewer", "score": 8 },
+        { "criterion": "Case-study depth and legibility", "score": 9 },
+        { "criterion": "Memorable sense of the person", "score": 6 },
+        { "criterion": "Would I send it to my team", "score": 8 }
+      ],
+      "overall": 8,
+      "verdict": "The best evaluation tool in the set: flagged shafts with outcomes on their mouths, a 30-second Topsoil summary for every project, and tunnels that let me read the research or decision stage of five projects in a row, all as ordinary scrolling pages. Its weakness is the person: it reads as a survey diagram of a process, and one fixed set of layers risks turning every case study into the same templated process story."
+    },
+    {
+      "id": "association-1",
+      "criterion_scores": [
+        { "criterion": "Time to the work for a hurried reviewer", "score": 7 },
+        { "criterion": "Case-study depth and legibility", "score": 7 },
+        { "criterion": "Memorable sense of the person", "score": 8 },
+        { "criterion": "Would I send it to my team", "score": 8 }
+      ],
+      "overall": 7,
+      "verdict": "The detail-anchored cut (coffee ring to porthole, with the reason as a subtitle) is the most memorable proof of how someone sees, and 'Director's cut · 90 s' is a perfectly judged route for me. But I land on a sketchbook rather than the work, flickering rings compete with reading, and it lives or dies on rhymes that are genuinely there; forced ones make the whole site look like a gimmick."
+    },
+    {
+      "id": "association-2",
+      "criterion_scores": [
+        { "criterion": "Time to the work for a hurried reviewer", "score": 8 },
+        { "criterion": "Case-study depth and legibility", "score": 8 },
+        { "criterion": "Memorable sense of the person", "score": 7 },
+        { "criterion": "Would I send it to my team", "score": 6 }
+      ],
+      "overall": 6.5,
+      "verdict": "Fast and personal: the opening paragraph names two projects with their outcomes and offers '(here are my three best projects)', and a stepped-into case study reads complete with its digressions folded away. But it is the looser twin of the Folded Sentence with less structure for judging decisions, reading inside nested brackets tires in long pieces, and with ordinary writing it looks like a wiki."
+    },
+    {
+      "id": "state-1",
+      "criterion_scores": [
+        { "criterion": "Time to the work for a hurried reviewer", "score": 6 },
+        { "criterion": "Case-study depth and legibility", "score": 6 },
+        { "criterion": "Memorable sense of the person", "score": 7 },
+        { "criterion": "Would I send it to my team", "score": 5 }
+      ],
+      "overall": 5,
+      "verdict": "'It's 2:14 am here. I'm asleep, so you're in my dreams' is an unforgettable first line, and a contact note that says when it will be read is a lovely human touch. But what I meet depends on when I click: a recruiter in the wrong time zone gets a dream collage, a teammate I forward it to sees a different site, and placing case studies at hours by rank is a conceit rather than a truth about the person."
+    },
+    {
+      "id": "state-2",
+      "criterion_scores": [
+        { "criterion": "Time to the work for a hurried reviewer", "score": 10 },
+        { "criterion": "Case-study depth and legibility", "score": 8 },
+        { "criterion": "Memorable sense of the person", "score": 5 },
+        { "criterion": "Would I send it to my team", "score": 5 }
+      ],
+      "overall": 5.5,
+      "verdict": "The fastest route to the work in the set, with sound two-layer case studies: a two-minute version, with research and dead ends unfolding in Drift. But its primary experience is a ranked list with Next and Previous, the generic portfolio the owner asked to escape, and the personality only appears if I go still for 20 seconds or flip a switch most hurried visitors will never touch."
+    },
+    {
+      "id": "voice-1",
+      "criterion_scores": [
+        { "criterion": "Time to the work for a hurried reviewer", "score": 5 },
+        { "criterion": "Case-study depth and legibility", "score": 5 },
+        { "criterion": "Memorable sense of the person", "score": 8 },
+        { "criterion": "Would I send it to my team", "score": 5 }
+      ],
+      "overall": 4,
+      "verdict": "A strong voice and a genuinely novel listener's interface with no typing and no chatbot clichés, and 'the short version' is a real escape hatch. But I arrive in whatever thought the clock picked and must press 'go on' for one to four sentences at a time, the opposite of what a hurried reviewer needs, and at a glance it can still read as a chat."
+    },
+    {
+      "id": "voice-2",
+      "criterion_scores": [
+        { "criterion": "Time to the work for a hurried reviewer", "score": 8 },
+        { "criterion": "Case-study depth and legibility", "score": 8 },
+        { "criterion": "Memorable sense of the person", "score": 9 },
+        { "criterion": "Would I send it to my team", "score": 8 }
+      ],
+      "overall": 8.5,
+      "verdict": "The owner's name set as a headword with four senses tells me who they are in five seconds, 'See work' sits in sense 1, and case studies told as changing meanings (what the brief said, what it turned out to be, killed ideas as obsolete senses, user quotes as citations) put problem reframing first, which is what I hire for. The risk is that everything is words: visual craft arrives as plates inside type, and the wit tips into twee unless the owner writes very well."
+    },
+    {
+      "id": "studio-1",
+      "criterion_scores": [
+        { "criterion": "Time to the work for a hurried reviewer", "score": 6 },
+        { "criterion": "Case-study depth and legibility", "score": 7 },
+        { "criterion": "Memorable sense of the person", "score": 9 },
+        { "criterion": "Would I send it to my team", "score": 7 }
+      ],
+      "overall": 6.5,
+      "verdict": "'Lights on', where every circle across the body of work stacks into one dark ring, is the strongest reveal of how someone sees in the whole set. But the first screen shows no work, the outcome sits under process overlays until I peel them all, translucent paper fights legibility, and the trace pipeline is where the build is most likely to stall."
+    },
+    {
+      "id": "studio-2",
+      "criterion_scores": [
+        { "criterion": "Time to the work for a hurried reviewer", "score": 8 },
+        { "criterion": "Case-study depth and legibility", "score": 8 },
+        { "criterion": "Memorable sense of the person", "score": 7 },
+        { "criterion": "Would I send it to my team", "score": 7 }
+      ],
+      "overall": 7,
+      "verdict": "Very practical for me: the top three sit under an 'In a hurry?' note, every object turns over to a 90-second card (role, team, timeline, problem, decision, result) and unfolds into a full case study, and related work rises with a pencilled reason. But cassettes, canvases and paper clips drawn in CSS can easily look like a skeuomorphic toy, and it sits closest to the desk-of-stuff trope, so it lives or dies on restraint."
+    },
+    {
+      "id": "method-1",
+      "criterion_scores": [
+        { "criterion": "Time to the work for a hurried reviewer", "score": 9 },
+        { "criterion": "Case-study depth and legibility", "score": 9 },
+        { "criterion": "Memorable sense of the person", "score": 8 },
+        { "criterion": "Would I send it to my team", "score": 9 }
+      ],
+      "overall": 9,
+      "verdict": "The first second shows the strongest finished piece and its outcome, one lift shows how it was made, the Chose sheet's pentimenti show judgment, and shared ground reveals the print, the product and the toy growing from one observation: best work, how they think and who they are, all within a minute. The cost is content and orientation: it needs real artefacts for every stage and reads backwards across separate sheets, so 'Lay it out', the sideways edge and the plan chest must be unmissable."
+    },
+    {
+      "id": "method-2",
+      "criterion_scores": [
+        { "criterion": "Time to the work for a hurried reviewer", "score": 9 },
+        { "criterion": "Case-study depth and legibility", "score": 8 },
+        { "criterion": "Memorable sense of the person", "score": 6 },
+        { "criterion": "Would I send it to my team", "score": 8 }
+      ],
+      "overall": 7.5,
+      "verdict": "A whole project folded into one sentence that ends with its result, each clause unfolding into the evidence for that stage, plus 'Keep this' to forward exactly what convinced me: the fastest route to evidence of thinking in the set. But visually it is a paragraph of text, so image-led work is undersold, the same six-verb grammar across twenty projects will drone, and deep nesting makes long reads cramped."
+    }
+  ],
+  "top_three": ["method-1", "voice-2", "place-2"],
+  "steal_worthy": [
+    {
+      "from_id": "place-2",
+      "idea": "Same-depth sideways movement: from any stage of a case study, step to the same stage of the next project (research beside research, decision beside decision), and open one stage as a single walk across every project, including a walk along the summary layer that flips through every project's 30-second version.",
+      "why": "It is the quickest way for a reviewer to check that a method is real and repeatable rather than one well-told story, and the summary walk lets a recruiter see five projects in ninety seconds without opening anything twice."
+    },
+    {
+      "from_id": "method-1",
+      "idea": "Pentimenti on the decision: the chosen direction in full ink with the rejected options ghosted beneath it; tapping a ghost brings it forward with the owner's note on why it lost, and an optional 'Your call first' mode asks the visitor to pick before revealing the owner's choice and what testing said.",
+      "why": "Judgment is what I hire for and almost no portfolio shows the options that lost; asking me to choose first is the most engaging proof of taste in the set."
+    },
+    {
+      "from_id": "method-1",
+      "idea": "An index organised by observations: drawers named for the observations the owner keeps returning to ('Everybody's hands are full', 'Waiting is a material'), each holding the case studies, art and toys that grew from it, with ticks on what the visitor has already seen.",
+      "why": "It unites design, art and play as one mind without a separate gallery, and the drawer labels alone are a self-portrait a reviewer remembers after closing the tab."
+    },
+    {
+      "from_id": "voice-2",
+      "idea": "Case study as changing meanings: 1. what the brief said, 2. what it turned out to be, 3. what we made; killed directions kept as struck-through obsolete senses with their sketches; outcomes and dated user quotes under 'In use'.",
+      "why": "It puts problem reframing at the top of every case study, the strongest single signal of a senior designer, and it works as a section template in any direction."
+    },
+    {
+      "from_id": "voice-2",
+      "idea": "A look-up field with aliases, so 'work', 'projects', 'cv', 'hire', 'contact' and 'email' all resolve, and misses answer in the owner's voice with the nearest matches.",
+      "why": "A metaphor-neutral escape hatch: a hurried visitor types what they came for instead of having to learn the world first."
+    },
+    {
+      "from_id": "method-2",
+      "idea": "The one-sentence case study: each project collapses to a single sentence in the owner's method grammar that ends in its result ('...tested it with 40 members: drop-off fell 31%'), and each clause unfolds into the evidence for that stage.",
+      "why": "I understand a whole project in ten seconds and choose which stage to inspect, and writing that sentence forces the owner to know what the project was really about."
+    },
+    {
+      "from_id": "method-2",
+      "idea": "'Keep this': print or save exactly the passages the visitor has opened as a clean, numbered brief with URLs as footnotes.",
+      "why": "Hiring decisions are made by panels; handing the person who was convinced a forwardable record of what convinced them is worth more than any transition."
+    },
+    {
+      "from_id": "association-1",
+      "idea": "'Director's cut · 90 s': an owner-curated fixed sequence of the three or four strongest case studies, each opening on a slate of role, team, timeline and outcome, with 'Next in the director's cut' and contact as the final frame, and the duration printed in the label.",
+      "why": "A named, time-boxed route tells the hurried reviewer they are expected; the duration in the label is what gets it clicked."
+    },
+    {
+      "from_id": "studio-1",
+      "idea": "A contact sheet whose corner always pokes out from the edge of the screen marked 'in a hurry?': pulled out, it shows every piece as a numbered frame in strips by kind, with the owner's picks circled in red grease pencil and the frames already seen ticked.",
+      "why": "Overview, curation and a visible way out in one in-world object, and it scales with years of work."
+    },
+    {
+      "from_id": "studio-2",
+      "idea": "Turn over: every piece has a back. For a case study it is the 90-second card (role, team, timeline, problem, decision, result, plus one line on what I'd change); for an artwork, medium, size, date and a note.",
+      "why": "A consistent, compact layer that gives me the facts without reading the whole story, and it drops into almost any metaphor."
+    },
+    {
+      "from_id": "studio-2",
+      "idea": "Reasons on every association: whenever related work surfaces, each item carries a short pencilled tag saying why it is there ('same client', 'also about waiting', 'cut from: Harbour wayfinding'), written by the owner where it matters.",
+      "why": "Relatedness without a reason feels like an algorithm; with one it reads as a mind making connections, and it tells me which link is worth my time."
+    },
+    {
+      "from_id": "studio-2",
+      "idea": "Offcuts: unused posters, rejected logos and scraps from a project are pieces in their own right, tagged with the project they fell from; opening one brings its parent forward, and the parent lists its offcuts.",
+      "why": "It shows taste through what was cut and gives a door from play back into serious work at almost no authoring cost."
+    },
+    {
+      "from_id": "studio-1",
+      "idea": "'Lights on': every work that shares a motif superimposed and aligned on that motif so the recurring form shows as one dark overlap, with a strip to bring each piece forward and jump to it.",
+      "why": "The most persuasive 'this is how I see' moment in the set; used as an occasional reveal on a few genuine motifs, it delivers the wow without becoming the navigation."
+    },
+    {
+      "from_id": "state-2",
+      "idea": "'Meanwhile' margins generated from dates: beside each phase of a case study, whatever else the owner made that month (a linocut, a toy, a note), with an exclude list for bad pairings.",
+      "why": "Effortless evidence of a practice running alongside the job, which is the personality I look for and rarely find, with no manual linking."
+    },
+    {
+      "from_id": "state-1",
+      "idea": "A time-aware contact note: 'Leave a note on my desk' tells the sender honestly when it will be read, based on the owner's local time ('I'm asleep. I'll probably read this around 08:00').",
+      "why": "A small, human, practical detail that makes the person feel present and sets expectations, without any of the clock machinery."
+    },
+    {
+      "from_id": "voice-1",
+      "idea": "A /short page printed on the CV: the strongest case study with its read time, two more, the CV and an email, written in the owner's voice.",
+      "why": "Recruiters coming from a CV land straight on the fast route, so the experimental front door never stands between them and the work."
+    },
+    {
+      "from_id": "association-2",
+      "idea": "'You were here': coming back from a tangent restores the scroll position, reopens the asides that were open and briefly highlights the phrase the visitor left from.",
+      "why": "People wander further when they trust they can return to exactly where they were; it removes the main cost of organic navigation."
+    },
+    {
+      "from_id": "place-1",
+      "idea": "The owner is never far: wherever the visitor is, the owner's portrait stays within one tap and carries a short bio, 'the three pieces I'd show you first', availability and contact.",
+      "why": "It answers 'who is this?' and 'where is the best work?' from anywhere inside the metaphor without a menu."
+    }
+  ],
+  "warnings": [
+    "The strongest case study must be one tap from the first screen through a label in plain words ('Start here', 'In a hurry?', 'Director's cut · 90 s'), not a cue the visitor has to decode. Test it on a phone with real hiring managers: they should be able to name the best project and its outcome within 30 seconds.",
+    "Every case study opens with a plain summary (role, team, timeline, problem, the key decision and a measurable outcome) before any metaphorical layer, and the outcome must never sit underneath process the reviewer has to peel, lift or unfold to reach.",
+    "Show decisions, not stages. Rejected options and why they lost are the evidence; a fixed set of process layers or verbs applied to every project becomes templated process theatre, so stages must be allowed to be missing, uneven or renamed.",
+    "The person has to come through in the first ten seconds of a first visit, not only behind a toggle, after idling or several taps in; but the personality layer must never stand between a reviewer and the work.",
+    "Keep the front door stable enough to forward: if a shared link looks different depending on the clock, randomness or the visitor's history, the person who forwarded it looks foolish. Variable arrivals are acceptable only as garnish around a constant fast route.",
+    "A deep link to a case study or artwork must open that piece fully rendered as the first thing on screen, with one line saying whose mind this is and where you are in it, and one tap each to the best work and to contact; single case-study links get shared far more than home pages.",
+    "Motion must never gate reading: transitions short (roughly 300 to 700 ms), interruptible and skippable, and never rearranging everything on every tap; what delights on the first move grates by the tenth.",
+    "Provide a plain, scannable index of everything (contact sheet, plan chest, dig map or A to Z) one tap from anywhere, so reviewers can judge breadth and choose for themselves.",
+    "Show visual work big. Text-led directions need generous full-bleed images and screens; image-led directions need strict image budgets so a forwarded link opens fast on a mid-range phone on mobile data.",
+    "Keep the authoring burden sustainable for years: if each piece needs special rhymes, anchor points, breaths, headwords or a full stack of stage artefacts, the site will stall after a handful of entries. Short and partial entries must be first-class.",
+    "Wit and craft textures are seasoning. Jokes age, and paper, cassettes and canvases tip into kitsch quickly; the tone must be carried by earnest, specific case studies.",
+    "Contact (email, CV, availability) must be one tap from anywhere and never require a form.",
+    "Anything generated from client work (crops, traces, dream fragments, automatic pairings) needs an owner review step and an NDA exclusion list."
+  ]
+}

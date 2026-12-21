@@ -1,0 +1,25 @@
+/* Saved links: filter chips over a list of links, each with its site's icon. Follows the site's theme. */
+.saved-links{--ln-line:var(--divider);--ln-muted:var(--secondary);--ln-page:var(--background);--ln-ink:var(--primary)}
+.pj .saved-links .ln-heading{margin:0 0 18px;font-size:clamp(22px,2.6vw,28px)}
+
+.ln-filters{display:flex;flex-wrap:wrap;gap:8px}
+.ln-filters button{padding:7px 13px;border:1px solid var(--ln-line);border-radius:999px;background:none;color:inherit;font:inherit;font-size:14px;
+  cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.ln-filters button span{margin-left:3px;font-size:11.5px;color:var(--ln-muted)}
+.ln-filters button:hover{border-color:color-mix(in srgb,currentColor 30%,transparent)}
+.ln-filters button[aria-pressed="true"]{background:var(--ln-ink);border-color:transparent}
+.ln-filters button[aria-pressed="true"],.ln-filters button[aria-pressed="true"] span{color:var(--ln-page)}
+.ln-filters button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+.ln-count{margin:18px 0 6px;font-size:12px;color:var(--ln-muted)}
+.ln-list{margin:0;padding:0;list-style:none}
+.ln-list li{border-bottom:1px solid var(--ln-line)}
+.ln-list a{display:flex;align-items:center;gap:14px;padding:13px 4px;color:inherit;text-decoration:none;border-radius:8px}
+.ln-list a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.ln-icon{flex:none;width:30px;height:30px;padding:3px;border-radius:7px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);object-fit:contain}
+.ln-letter{display:grid;place-items:center;padding:0;background:var(--primary);color:var(--background);font:400 15px/1 var(--font-heading);box-shadow:0 0 0 1px var(--divider)}
+.ln-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.ln-text b{font-weight:400;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ln-text small{font-size:13px;color:var(--ln-muted)}
+.ln-arrow{color:var(--ln-muted);transition:transform var(--dur) var(--ease-out),color var(--dur) var(--ease-out)}
+.ln-list a:hover .ln-arrow{transform:translate(2px,-2px);color:currentColor}

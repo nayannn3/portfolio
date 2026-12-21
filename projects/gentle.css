@@ -1,0 +1,7 @@
+/* Gentle: forest-green accent, always light (pj-light), and a meta row sized to its longer "Team" entry. */
+.gentle-case{--accent:#285331;--rule:#dfe5dd}
+.gentle-case .pj-lede{max-width:46ch;text-wrap:balance}
+.gentle-case .pj-meta{grid-template-columns:1.05fr .8fr 1.8fr 1fr}
+@media (max-width:720px){
+  .gentle-case .pj-meta{grid-template-columns:1fr 1fr}
+}

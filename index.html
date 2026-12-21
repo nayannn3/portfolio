@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFAF8">
+  <title>Nivesh Nayan</title>
+  <script>
+// Runs before the stylesheet, so a saved dark theme is there for the first paint.
+// "motion" turns on the type animations; text waiting to be animated stays hidden until js/motion.js has
+// prepared it ("split-ready"), and appears anyway after 3 s if that script never runs.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('motion');
+  setTimeout(() => document.documentElement.classList.add('split-ready'), 3000);
+}
+const setPortfolioTheme = (() => {
+  const key = 'portfolio-theme';
+  const root = document.documentElement;
+  const browserColor = document.querySelector('meta[name="theme-color"]');
+
+  function apply(dark) {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    browserColor.content = dark ? '#0C0C0C' : '#FAFAF8';
+  }
+
+  let saved;
+  try { saved = localStorage.getItem(key); } catch { /* Storage can be disabled. */ }
+  apply(saved === 'dark');
+
+  return dark => {
+    apply(dark);
+    document.dispatchEvent(new Event('portfolio-theme-change'));
+    try { localStorage.setItem(key, root.dataset.theme); } catch { /* Keep the current page usable. */ }
+  };
+})();
+
+</script>
+  <link rel="preload" href="fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="js/brain-model.js" as="script" fetchpriority="high">
+  <link rel="stylesheet" href="css/site.css">
+  <script defer src="js/palette.js"></script>
+  <script defer src="js/motion.js"></script>
+  <script defer src="js/brain.js"></script>
+  <script defer src="js/brain-model.js"></script>
+  <script defer src="js/vendor/pull-cord.js"></script>
+  <script defer src="js/growth.js"></script>
+  <script defer src="js/canvas.js"></script>
+  <script defer src="js/process.js"></script>
+  <script defer src="js/visits.js"></script>
+</head>
+<body>
+<div class="brain" aria-hidden="true">
+  <div class="brain-glow"><i></i></div>
+  <div id="scene">
+    <div id="art">
+      <div id="model">
+        <canvas id="surface"></canvas>
+        <canvas id="signals"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="growth-layer" aria-hidden="true">
+  <canvas></canvas>
+  <div class="gr-index"><span>01</span><i></i>04</div>
+</div>
+<div class="page">
+  <div class="cord-slot">
+    <div class="fui fui-pull-cord pcd">
+      <span class="pcd-mount" aria-hidden="true"></span>
+      <svg class="pcd-svg" aria-hidden="true">
+        <path class="pcd-hit" d="M0 0V140"/>
+        <path class="pcd-cord" d="M0 0V140"/>
+        <path class="pcd-twist" d="M0 0V140"/>
+      </svg>
+      <button class="pcd-pull" type="button" role="switch" aria-checked="false" aria-label="Dark mode"></button>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="Page sections">
+    <a href="#hero" aria-label="Home" aria-current="location">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5a3 3 0 0 0-6-.1 4 4 0 0 0-2.6 5.7 4.1 4.1 0 0 0 .9 7.4A3.9 3.9 0 0 0 12 18.5V5Zm0 0a3 3 0 0 1 6-.1 4 4 0 0 1 2.6 5.7 4.1 4.1 0 0 1-.9 7.4 3.9 3.9 0 0 1-7.7.5"/>
+        <path d="M6 5q0 2 2 2.5M18 5q0 2-2 2.5M3.4 10.6q.7 1.4 2.6 1.6m14.6-1.6q-.7 1.4-2.6 1.6M7.5 16a4.5 4.5 0 0 0 4.5-4.5 4.5 4.5 0 0 0 4.5 4.5"/>
+      </svg>
+    </a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="#see-my-work">Work</a>
+    <a href="#creative-process">Process</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <section class="hero" id="hero">
+    <h1 class="copy" data-split="words" data-split-blur>Hi, I'm Nivesh! <span class="soft">a product designer and this page is an extention of myself, a piece of my brain.</span></h1>
+    <button class="brain-hint" type="button" hidden>Tap a neuron</button>
+    <p class="cue" aria-hidden="true">Scroll</p>
+  </section>
+  <div class="runway" aria-hidden="true"></div>
+  <!-- The growth sequence after the brain (js/growth.js). The pictures are drawn on the fixed .growth-layer;
+       the captions shown beside each circle are read from this list. Placeholder captions: replace with your own words. -->
+  <section class="growth" id="growth" aria-labelledby="growth-title">
+    <h2 class="sr" id="growth-title">How an idea grows</h2>
+    <ol class="sr">
+      <li>A seed sprouts and becomes a sapling. <span data-caption>Every idea starts as a seed.</span></li>
+      <li>An egg cracks, a chick hatches and becomes a bird in flight. <span data-caption>Then it breaks out and learns to fly.</span></li>
+      <li>A leaf&rsquo;s veins become the branches of a tree. <span data-caption>Small details branch into whole systems.</span></li>
+      <li>A ball gains a moon, becomes Earth, then the solar system, then the Milky Way. <span data-caption>And sometimes it grows much bigger than me.</span></li>
+    </ol>
+  </section>
+  <section class="work" id="see-my-work" aria-labelledby="work-title">
+    <div class="work-head">
+      <h2 class="work-title" id="work-title" data-split="chars">See my work</h2>
+      <a class="go" id="go" href="#work" data-roll>Go <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="slot">
+      <div class="win" id="win" role="dialog" aria-modal="true" aria-label="Work canvas" inert>
+        <div class="cv-view" id="cv-view">
+          <div class="cv-world" id="cv-world" aria-hidden="true"></div>
+          <div class="cv-list sr" id="cv-list" role="region" aria-label="All work"></div>
+          <p class="cv-label" aria-hidden="true"><b>See my work</b><span class="hint"> &middot; drag to explore</span></p>
+          <button class="cv-close" id="cv-close" type="button" aria-label="Close the work canvas">&times;</button>
+          <div class="cv-bar" role="toolbar" aria-label="Canvas controls">
+            <div class="seg" role="group" aria-label="Show">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="projects" aria-pressed="false">Projects</button>
+              <button type="button" data-filter="fun-stuff" aria-pressed="false">Fun Stuff</button>
+            </div>
+            <span class="sep" aria-hidden="true"></span>
+            <div class="seg" role="group" aria-label="View">
+              <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg></button>
+              <button type="button" data-view="list" aria-pressed="false" aria-label="List"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="5" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="5" cy="17" r="1" fill="currentColor" stroke="none"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pop" id="pop" hidden>
+      <div class="pop-scrim"></div>
+      <div class="pop-frame" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+        <div class="pop-scroll" id="pop-scroll" tabindex="-1">
+          <div class="pop-top"><button class="pop-close" id="pop-close" type="button" aria-label="Close project">&times;</button></div>
+          <div class="pj" id="pop-body"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="process" id="creative-process" aria-labelledby="process-title">
+    <div class="pc-stage">
+      <header class="pc-scene pc-opening" data-hold=".54">
+        <h2 id="process-title">My <span>creative</span> process</h2>
+        <canvas data-art="wave" aria-hidden="true"></canvas>
+      </header>
+
+      <div class="pc-scene pc-claude" data-hold=".96">
+        <!-- Claude Spark (Clay) from Anthropic's press kit. -->
+        <img class="pc-spark" src="assets/claude-spark.svg" width="94" height="94" alt="">
+        <div class="pc-beats">
+          <p><span>1.</span> Claude</p>
+          <p><span>2.</span> <span>Claude</span></p>
+          <p><span>3.</span> <span>Claude</span></p>
+        </div>
+      </div>
+
+      <div class="pc-scene pc-aside" data-hold=".44">
+        <p>Just kidding!
+          <svg viewBox="0 0 400 18" aria-hidden="true">
+            <path pathLength="1" d="M3 14 Q180 -3 397 12"/>
+          </svg>
+        </p>
+      </div>
+
+      <div class="pc-steps">
+        <div class="pc-index" aria-hidden="true"><span>01</span><i></i>05</div>
+        <article class="pc-scene pc-step">
+          <div class="pc-copy">
+            <h3>I sketch first.</h3>
+            <p>I used pen and paper long before Claude. I still do.</p>
+          </div>
+          <canvas data-art="pen" aria-hidden="true"></canvas>
+        </article>
+        <article class="pc-scene pc-step">
+          <div class="pc-copy">
+            <h3>I take research seriously.</h3>
+            <p>No cap. I talk to the people I’m designing for to see what I’ve missed.</p>
+          </div>
+          <canvas data-art="eye" aria-hidden="true"></canvas>
+        </article>
+        <article class="pc-scene pc-step">
+          <div class="pc-copy">
+            <h3>I define the problem.</h3>
+            <p>What needs to change? How will I know it worked?</p>
+          </div>
+          <canvas data-art="summit" aria-hidden="true"></canvas>
+        </article>
+        <article class="pc-scene pc-step" data-hold=".84">
+          <div class="pc-copy">
+            <h3>I prototype fast.</h3>
+            <p>I mix sketches, Figma and Claude with inspiration from Pinterest and the real world.</p>
+          </div>
+          <canvas data-art="prototype" aria-hidden="true"></canvas>
+        </article>
+        <article class="pc-scene pc-step pc-finale" data-hold=".92">
+          <div class="pc-copy">
+            <p>Then finally I</p>
+            <h3>CREATE<br> THE THING!</h3>
+          </div>
+          <canvas data-art="bloom" aria-hidden="true"></canvas>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot" id="contact">
+    <div>
+      <h2 data-split="chars">Nivesh Nayan</h2>
+      <a class="email" href="mailto:niveshnayan@gmail.com">niveshnayan@gmail.com</a>
+    </div>
+    <div class="foot-flower" aria-hidden="true"></div>
+    <div class="row">
+      <nav class="socials" aria-label="Social profiles">
+        <a href="https://www.linkedin.com/in/nivesh-nayan/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3.5 2h17A1.5 1.5 0 0 1 22 3.5v17a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 20.5v-17A1.5 1.5 0 0 1 3.5 2ZM6.5 4.6a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM5 9.6V19h3V9.6Zm5 0V19h3v-4.7c0-1.4.3-2.5 1.7-2.5 1.5 0 1.5 1.4 1.5 2.6V19h3v-5.2c0-2.7-.6-4.5-3.6-4.5-1.4 0-2.4.8-2.8 1.6V9.6Z"/>
+          </svg>
+        </a>
+        <a href="https://www.behance.net/niveshnayan" aria-label="Behance" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M.5 5h6.3c3.05 0 4.75 1.13 4.75 3.72 0 1.4-.6 2.32-1.8 2.96 1.64.47 2.45 1.8 2.45 3.48 0 2.82-2.25 4.15-4.87 4.15H.5Zm3.12 2.46v3.35h2.99c1.12 0 1.91-.5 1.91-1.71 0-1.28-1-1.64-2.1-1.64Zm0 5.5v3.89h3.24c1.25 0 2.26-.4 2.26-1.89 0-1.45-.91-2-2.2-2ZM23.8 14.85h-7.6c.08 1.78.94 2.6 2.5 2.6 1.1 0 2.01-.6 2.2-1.25h2.65c-.83 2.32-2.55 3.37-4.96 3.37-3.28 0-5.3-2.28-5.3-5.53 0-3.16 2.15-5.55 5.3-5.55 3.57 0 5.38 2.91 5.21 6.36ZM16.2 13h4.68c-.15-1.47-.97-2.37-2.29-2.37-1.65 0-2.33 1.3-2.39 2.37ZM15.5 5.3h6v1.75h-6Z"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/_n_nayan_/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/>
+              <circle cx="12" cy="12" r="4.4"/>
+            </g>
+            <circle cx="17.7" cy="6.3" r="1.25"/>
+          </svg>
+        </a>
+        <a href="https://github.com/nayannn3" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="-1 -1 18 18" aria-hidden="true">
+            <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.08.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.51.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/>
+          </svg>
+        </a>
+      </nav>
+      <div class="meta">
+        <!-- Filled in by js/visits.js; stays hidden if the counter can't be reached. -->
+        <small class="visits" id="visits" hidden><i aria-hidden="true"></i><span class="visits-n"></span> visits</small>
+        <small>&copy; 2026</small>
+      </div>
+    </div>
+  </footer>
+</div>
+<template id="cover-viewer">
+  <div class="cover-viewer" hidden>
+    <img class="cover-art" alt="">
+    <div class="cover-controls">
+      <button type="button" data-step="-1">←</button>
+      <div aria-live="polite" aria-atomic="true">
+        <b id="cover-title"></b>
+        <span class="cover-meta"></span>
+        <p class="cover-description"></p>
+      </div>
+      <button type="button" data-step="1">→</button>
+    </div>
+  </div>
+</template>
+
+</body>
+</html>

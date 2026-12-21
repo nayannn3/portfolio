@@ -1,0 +1,262 @@
+{
+  "scores": [
+    {
+      "id": "state-1",
+      "criterion_scores": [
+        { "criterion": "Originality", "score": 8 },
+        { "criterion": "Feels like being inside a mind", "score": 8 },
+        { "criterion": "Room for craft and delight", "score": 9 },
+        { "criterion": "Coherence of the metaphor", "score": 6 }
+      ],
+      "overall": 7.1,
+      "verdict": "Meeting the owner at their real hour ('I'm asleep, so you're in my dreams') and a nightly dream cut from the archive give this site a pulse no other concept has, and light as the interface leaves huge room for craft. But under the sky the day is four sections on a slider, case studies sit at hours chosen by rank rather than anything a visitor can feel, and many visitors will arrive in the owner's night and meet a generative collage before the work."
+    },
+    {
+      "id": "state-2",
+      "criterion_scores": [
+        { "criterion": "Originality", "score": 4 },
+        { "criterion": "Feels like being inside a mind", "score": 5 },
+        { "criterion": "Room for craft and delight", "score": 6 },
+        { "criterion": "Coherence of the metaphor", "score": 8 }
+      ],
+      "overall": 4.9,
+      "verdict": "The most usable concept here, and it carries two of the best small mechanics in the set: 'meanwhile' margins generated from dates, and the idle-drift line 'Your mind wandered. So did mine.' But Focus is a ranked list with Next and Previous and Drift is a sidenotes toggle; most visitors will never switch, so they get a well-set editorial site rather than a mind."
+    },
+    {
+      "id": "voice-1",
+      "criterion_scores": [
+        { "criterion": "Originality", "score": 7 },
+        { "criterion": "Feels like being inside a mind", "score": 9 },
+        { "criterion": "Room for craft and delight", "score": 8 },
+        { "criterion": "Coherence of the metaphor", "score": 9 }
+      ],
+      "overall": 7.4,
+      "verdict": "The most convincing 'inside a head' of all twelve: you walk in mid-sentence, steer with listener interjections, and prosodic type (whispered asides, self-corrections struck through after a beat) gives real text a voice. But reading a case study one 'go on' at a time will feel like a visual novel, the seven-button bar is a menu in another register, and it is a close cousin of the canned-reply chat portfolio, so it collapses the moment the prose is merely cute."
+    },
+    {
+      "id": "voice-2",
+      "criterion_scores": [
+        { "criterion": "Originality", "score": 7 },
+        { "criterion": "Feels like being inside a mind", "score": 6 },
+        { "criterion": "Room for craft and delight", "score": 7 },
+        { "criterion": "Coherence of the metaphor", "score": 9 }
+      ],
+      "overall": 6.6,
+      "verdict": "Grammar as information architecture is airtight and witty: verbs are the process, killed directions are obsolete senses, user quotes are dated citations, editions show the mind changing, and look-up quietly resolves a recruiter's vocabulary. But it is a reference book about a mind rather than the inside of one, its stacked slips are the familiar digital-garden pane pattern, and art is reduced to plates inside a structure of words."
+    },
+    {
+      "id": "studio-1",
+      "criterion_scores": [
+        { "criterion": "Originality", "score": 9 },
+        { "criterion": "Feels like being inside a mind", "score": 8 },
+        { "criterion": "Room for craft and delight", "score": 10 },
+        { "criterion": "Coherence of the metaphor", "score": 8 }
+      ],
+      "overall": 8.5,
+      "verdict": "'Lights on' is the best single moment in the field: a whole thread of work superimposed until an obsession shows as one dark ring, which is emotional, revealing and impossible to mistake for a themed site, and the motif-anchored match cuts are close behind. Its weakness is fragility and excess: it needs genuine recurring motifs, hand-checked traces and an anchor for every thread, and it bundles threads, peeling, contact sheet, traced hand, trail and light switch into more systems than one site should carry."
+    },
+    {
+      "id": "studio-2",
+      "criterion_scores": [
+        { "criterion": "Originality", "score": 6 },
+        { "criterion": "Feels like being inside a mind", "score": 6 },
+        { "criterion": "Room for craft and delight", "score": 8 },
+        { "criterion": "Coherence of the metaphor", "score": 8 }
+      ],
+      "overall": 6.4,
+      "verdict": "Picking something up and watching the pile re-sort, each riser wearing a pencilled reason, makes association tactile and legible, and the object verbs (unfold, play, open) plus 'Tidy up / Make a mess' are smart, honest affordances. But it sits right beside the desk-of-objects trope, cassettes and paper clips tip easily into kitsch, and with thin metadata it is a related-items list with paper textures."
+    },
+    {
+      "id": "method-1",
+      "criterion_scores": [
+        { "criterion": "Originality", "score": 8 },
+        { "criterion": "Feels like being inside a mind", "score": 7 },
+        { "criterion": "Room for craft and delight", "score": 9 },
+        { "criterion": "Coherence of the metaphor", "score": 9 }
+      ],
+      "overall": 8.1,
+      "verdict": "The tightest metaphor in the set: depth is the method, so lifting sheets reads a piece back to the first thing the owner noticed, 'across at the same depth' compares decisions across product, prints and toys, and 'Your call first' pentimenti turn judgment into play. But it is a drafting desk more than a mind, it needs real, scrappy artefacts for every stage, and if the owner tidies their process into neat sheets it becomes a beautifully lit template."
+    },
+    {
+      "id": "method-2",
+      "criterion_scores": [
+        { "criterion": "Originality", "score": 5 },
+        { "criterion": "Feels like being inside a mind", "score": 5 },
+        { "criterion": "Room for craft and delight", "score": 6 },
+        { "criterion": "Coherence of the metaphor", "score": 8 }
+      ],
+      "overall": 5.4,
+      "verdict": "Making the method the grammar (verbs open process, nouns open work, every case study a one-sentence summary that unfolds) is sharp, fast for hiring and keeps process visible everywhere. But it is stretchtext, an old hypertext device; the lived experience is one clever paragraph growing downward, with little room for craft beyond typography, so it reads as an elegant explainer more than a mind."
+    },
+    {
+      "id": "place-1",
+      "criterion_scores": [
+        { "criterion": "Originality", "score": 6 },
+        { "criterion": "Feels like being inside a mind", "score": 7 },
+        { "criterion": "Room for craft and delight", "score": 8 },
+        { "criterion": "Coherence of the metaphor", "score": 7 }
+      ],
+      "overall": 5.8,
+      "verdict": "Literalising 'front of mind' and 'back of mind' with fixed bearings, haze for distance and a vanishing point labelled 'How I think' is poetic and gives genuine spatial memory. In use, though, every tap reshuffles a 2.5D cloud of paper cards, which charms for three moves and tires by the tenth; it is cramped on a phone, heavy on mid-range hardware, and the reading happens on ordinary pages anyway."
+    },
+    {
+      "id": "place-2",
+      "criterion_scores": [
+        { "criterion": "Originality", "score": 4 },
+        { "criterion": "Feels like being inside a mind", "score": 4 },
+        { "criterion": "Room for craft and delight", "score": 6 },
+        { "criterion": "Coherence of the metaphor", "score": 7 }
+      ],
+      "overall": 4.2,
+      "verdict": "The read-down-or-across table of projects against process stages is genuinely useful, and the land drawn to scale as a portrait of the body of work is honest. But the geological cross-section is the design-process iceberg redrawn: it reads as a school poster rather than a mind, and descending a shaft is scrolling an article with tinted margins."
+    },
+    {
+      "id": "association-1",
+      "criterion_scores": [
+        { "criterion": "Originality", "score": 8 },
+        { "criterion": "Feels like being inside a mind", "score": 8 },
+        { "criterion": "Room for craft and delight", "score": 9 },
+        { "criterion": "Coherence of the metaphor", "score": 9 }
+      ],
+      "overall": 8.8,
+      "verdict": "Movement here is association itself: a detail flickers into its rhyme and carries you across, the four kinds of cut make the motion say what kind of thought it was, and the director's cut and contact sheet serve the hurried visitor without leaving the metaphor, which lives in the edit rather than in decor. It lives or dies on authored matches, though: forced rhymes or ring-covered images turn it into e-commerce hotspots with fancy transitions, and the flicker must never compete with reading."
+    },
+    {
+      "id": "association-2",
+      "criterion_scores": [
+        { "criterion": "Originality", "score": 6 },
+        { "criterion": "Feels like being inside a mind", "score": 7 },
+        { "criterion": "Room for craft and delight", "score": 7 },
+        { "criterion": "Coherence of the metaphor", "score": 8 }
+      ],
+      "overall": 6.2,
+      "verdict": "Digression that always returns ('anyway, where was I?', with the phrase you left still glowing) is a warm, accurate model of a talking mind, and the concordance of recurring words is a sitemap that doubles as a portrait. But it is telescopic text with handsome brackets, mechanically a near-twin of The Folded Sentence, and its text-first surface will undersell visual work unless images break out boldly."
+    }
+  ],
+  "top_three": ["association-1", "studio-1", "method-1"],
+  "steal_worthy": [
+    {
+      "from_id": "studio-1",
+      "idea": "Lights on: superimpose every work on a thread as a trace aligned on its motif anchor, so a recurring obsession appears as one dark overlap; drag along the strip of frames to bring each work forward in turn.",
+      "why": "The most revealing moment of mind in the set: it turns a tag into visible evidence of how this person sees, and it would give Match Cut's looks-like links a thread-level overview."
+    },
+    {
+      "from_id": "association-1",
+      "idea": "Cut type encodes association type: looks-like morphs the shared detail, the-opposite is a hard cut, meanwhile is a split wipe, led-to dissolves through a time card, each with a one-line subtitle in the owner's voice.",
+      "why": "Motion carries meaning instead of decoration, and non-visual links (contrast, coincidence, cause) travel as well as shape rhymes."
+    },
+    {
+      "from_id": "association-1",
+      "idea": "Flicker previews: a link on an image cross-fades for half a second to the detail it leads to, a few cycles and then still; press-and-hold or keyboard focus shows the destination and the reason.",
+      "why": "A poetic, informative answer to 'no hover on phones' that shows the association before it is followed."
+    },
+    {
+      "from_id": "method-1",
+      "idea": "'Your call first': on a decision, the visitor picks among the faint options before the owner's choice is inked in and the test result says who was right.",
+      "why": "It turns what a hiring manager actually judges, taste and decision-making, into a 20-second game that is also evidence."
+    },
+    {
+      "from_id": "method-1",
+      "idea": "Across at the same depth: from any stage of one piece (research, decision, test), step sideways to the same stage of the next piece, art and play included; Groundwork's 'solid rock' card honestly explains a stage a piece skipped.",
+      "why": "Seeing the same mind decide in a checkout, a print and a toy is the strongest proof of a consistent way of thinking."
+    },
+    {
+      "from_id": "method-1",
+      "idea": "An index organised by the owner's recurring observations ('Labels lie', 'Waiting is a material'), each drawer mixing the case studies, art and play that grew from it.",
+      "why": "The sitemap becomes a self-portrait and shows paid and personal work sharing roots."
+    },
+    {
+      "from_id": "method-1",
+      "idea": "Media that get rawer with depth: full colour at the finished surface, then blueprint line, ink, graphite, pencil and red ballpoint at the origin.",
+      "why": "Tells you how deep into the thinking you are without a single label."
+    },
+    {
+      "from_id": "state-1",
+      "idea": "The owner's clock, used honestly: the first frame is lit for the owner's real hour before first paint, and the contact form says when a note will actually be read ('I'm asleep. I'll probably read this around 08:00').",
+      "why": "Makes any direction feel inhabited for under a kilobyte of script, without making time the navigation."
+    },
+    {
+      "from_id": "state-1",
+      "idea": "A deterministic nightly dream: a collage seeded by date from fragments of the archive, every fragment a doorway back to its source, regenerable from its date so the dream journal needs no storage.",
+      "why": "The archive recombining itself is deeply mind-like, and determinism keeps each night shareable and stable; it works as a play or night mode in any direction."
+    },
+    {
+      "from_id": "state-2",
+      "idea": "Meanwhile margins: beside each phase of a case study, whatever else the owner made that month, computed from dates, with an exclude list for bad pairings.",
+      "why": "Shows a life running alongside the work with no manual linking; the cheapest high-resonance mechanic in the set."
+    },
+    {
+      "from_id": "state-2",
+      "idea": "Idle drift: once per visit, after about 20 seconds of stillness, one side-thought fades into the margin with 'Your mind wandered. So did mine.' It never moves the text, never repeats once declined, and is off under reduced motion.",
+      "why": "The site daydreams when you do: a small, earned moment of mind for a few lines of code."
+    },
+    {
+      "from_id": "voice-1",
+      "idea": "Prosodic typography authored with simple marks: asides set as a whisper, a held pause as white space, self-corrections struck through after a beat ('We got it right ~~the first time~~ on the fourth try').",
+      "why": "Gives real, accessible text a speaking voice and shows revision as a habit; it transplants into any direction that has words."
+    },
+    {
+      "from_id": "voice-1",
+      "idea": "Tangents offered as half-finished bridge phrases the owner wrote ('…of a form that made a nurse cry', '…of 400 tiny clay heads') instead of titles or tags.",
+      "why": "Links read as thoughts rather than labels; the best microcopy idea in the set."
+    },
+    {
+      "from_id": "studio-2",
+      "idea": "Related work that explains itself: whatever surfaces beside the current piece wears a one-line pencilled reason ('same client', 'also about waiting', 'drawn on the site visit').",
+      "why": "'Related projects' is generic; stated reasons are a person thinking."
+    },
+    {
+      "from_id": "studio-2",
+      "idea": "Tidy up / Make a mess: one in-world toggle that sweeps the organic experience into a plain index by kind and pours it back again.",
+      "why": "An escape hatch that reads as personality rather than surrender, and a stable bookmark for hiring panels."
+    },
+    {
+      "from_id": "voice-2",
+      "idea": "Editions and obsolete senses: dated content lets the site be viewed as it stood in a given year, with killed directions shown as daggered obsolete senses and user quotes as dated citations.",
+      "why": "Change of mind becomes content, so years of growth read as a feature rather than clutter."
+    },
+    {
+      "from_id": "association-2",
+      "idea": "A keyword-in-context concordance of the words the owner keeps returning to, used as the site map.",
+      "why": "A map that doubles as a portrait of preoccupations, generated at build time."
+    },
+    {
+      "from_id": "association-2",
+      "idea": "Precise return: coming back from a tangent restores the scroll position, reopens what was open and softly highlights the phrase you left from.",
+      "why": "Exact return is what makes wandering feel safe, and 'the thought waited for you' is a quietly delightful moment."
+    },
+    {
+      "from_id": "method-2",
+      "idea": "Keep this: print or save as PDF exactly the passages the visitor has opened, typeset as a brief with URLs as footnotes.",
+      "why": "Hiring decisions travel as forwarded documents; this turns a personal wander into one, and it is the most useful of the many 'share my path' ideas in the set."
+    },
+    {
+      "from_id": "association-1",
+      "idea": "A dev-only click-to-place studio page that writes the anchor data, plus a build step that generates reverse links and lists orphans.",
+      "why": "Any detail-anchored direction dies of authoring fatigue without it; this is what keeps the site growing for years."
+    },
+    {
+      "from_id": "place-1",
+      "idea": "Fixed bearings in a rearranging layout: what is near changes with attention, but each region's direction never does, and the owner is never further than the middle distance.",
+      "why": "A rule that gives spatial memory to an organic layout and keeps the person one tap away."
+    }
+  ],
+  "warnings": [
+    "Fast route first: in the first viewport on every device, and on every deep link, there must be a plainly worded route to the strongest case study's summary in two taps or fewer. Test it with real recruiters on a phone before polishing anything else.",
+    "Edit to one signature mechanic plus one escape hatch. Several concepts stack five or six showpieces; ship the core loop first and add the showpiece only once the loop feels good with real content.",
+    "Fit the owner before the idea: visual rhymes, artefacts for every process stage, a daily rhythm or a strong writing voice cannot be invented after the fact without the site feeling fake. Prototype the chosen direction with five pieces of their actual work before committing.",
+    "Authoring must stay cheap: if every new piece needs anchors, bridges, reasons, layers and crops, the site will stop growing within a year. Make the extras optional with sensible defaults, provide a dev-only picker, and let the build validate links and flag orphans.",
+    "Motion must mean something and get out of the way: under about 700 ms, interruptible, never blocking reading, an instant swap or short crossfade under reduced motion, and the meaning must survive in browsers without View Transitions.",
+    "Native scroll, pinch-zoom and the back gesture are sacred: no scroll-jacking, swipes only on explicit controls, and every state a real URL so Back does exactly what people expect.",
+    "Never move what the visitor is holding or reading: anything that re-sorts, rearranges or expands inline must keep the chosen item and the reading position fixed, move focus predictably and announce the change.",
+    "Skeuomorphic kitsch is the default failure of paper, desk, film and earth metaphors: keep textures barely there, use handwriting only for short labels duplicated in real text, and redraw the world in the owner's own visual language.",
+    "Atmosphere must never cost legibility: every relit, hazy, tinted or translucent state passes WCAG AA, text sits on near-opaque ground, and artwork and screenshots are never colour-shifted.",
+    "Voice-led directions live or die by the writing: mix earnest with wry, avoid jokes that age, get an outside editor, and never use bubbles, avatars or typing dots that make it read as an AI twin.",
+    "Associations must vary: if every link is a circle-to-circle shape match the device becomes its own cliché. Mix colour, word, gesture, contrast and cause, and cap the marks on artwork so they never read as e-commerce hotspots.",
+    "Choose one shareable artefact of a visit (trail, montage, transcript or printable brief), not four; each adds History API edge cases and they compete for attention.",
+    "Personal touches must be honest and private: visit memory in localStorage only with a visible 'forget me', time-based behaviour clearly labelled ('where I am' versus 'for you'), and automatic crops, traces and dream fragments reviewed so NDA work never leaks.",
+    "Design for eight pieces at launch and eighty in ten years: the experience must feel full when sparse and calm when dense, with caps per view, archives and a plain index that scales.",
+    "Budget images for mid-range phones: small thumbnails on navigation surfaces, lazy loading, at most one prerendered destination, and no stacked full-size image layers or per-element blur filters.",
+    "Held to the Light, Underdrawing and Match Cut share tracing paper, light tables and match cuts. If the chosen direction draws on more than one, merge them into a single system (for example match-cut navigation with a lights-on overview) instead of layering three."
+  ]
+}

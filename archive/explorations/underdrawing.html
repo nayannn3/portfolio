@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.addEventListener('error',function(e){document.documentElement.setAttribute('data-sketch-error',String(e.message))});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underdrawing · sketch</title>
+<style>
+:root{
+  --desk:#CFCAC0; --paper:#F6F3EC; --paper-2:#EEEAE1; --ink:#1d1b18; --graphite:#5b5751; --pencil:#857f76;
+  --blue:#1F4E9C; --red:#C8341C;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:Consolas,"SF Mono",Menlo,monospace;
+  --hand:"Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS",cursive;
+  --strips:0px;
+}
+*{box-sizing:border-box}
+html{background:var(--desk)}
+body{
+  margin:0; color:var(--ink); font:16px/1.55 var(--sans); background:var(--desk);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  min-height:100vh; padding:calc(var(--strips) + 28px) 16px 210px;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- ghost strips (lifted sheets) ---------- */
+#strips{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.strip{pointer-events:auto;width:min(760px,calc(100% - 32px));height:20px;border:0;border-bottom:1px solid rgba(0,0,0,.10);
+  background:rgba(246,243,236,.62);font:11px/20px var(--mono);color:var(--graphite);text-align:left;padding:0 12px;
+  box-shadow:0 1px 2px rgba(0,0,0,.05);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip:hover{background:rgba(246,243,236,.9)}
+
+/* ---------- the view & sheet ---------- */
+.view{max-width:760px;margin:0 auto;position:relative}
+.sheet{position:relative;background:var(--paper);padding:40px 48px 32px;transform:rotate(var(--rot,0deg));
+  box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 34px rgba(60,50,30,.16);min-height:calc(100vh - var(--strips) - 150px)}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6 .04' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+.sheet.torn{clip-path:polygon(0 14px,4% 4px,9% 12px,15% 2px,22% 11px,28% 3px,35% 13px,41% 4px,48% 10px,55% 1px,61% 12px,68% 4px,74% 11px,81% 2px,88% 12px,94% 5px,100% 11px,100% 100%,0 100%);padding-top:52px}
+.eyebrow{font:12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--graphite);margin:0 0 6px}
+.sheet h1{font:600 28px/1.2 var(--sans);margin:0 0 18px;letter-spacing:-.01em}
+.sheet h1:focus{outline:none}
+.stage-top h1{font:400 34px/1.15 var(--serif);letter-spacing:-.015em}
+.lead{font-size:18px;max-width:58ch;margin:18px 0 10px}
+.stage-top .lead{font:20px/1.45 var(--serif)}
+.stage-asked .lead,.stage-explored .lead{color:var(--graphite)}
+.stage-noticed .lead{color:#3a2a26}
+figure{margin:0}
+.fig{position:relative;margin:6px 0 4px;background:rgba(255,255,255,.35)}
+.vis{display:block;width:100%;height:auto}
+.showthrough{position:absolute;inset:0;opacity:.07;transform:translate(10px,8px) rotate(.6deg);pointer-events:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 22px;margin:20px 0 6px;padding:14px 0 0;border-top:1px solid rgba(0,0,0,.12)}
+.facts div{font-size:14px}
+.facts dt{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--graphite)}
+.facts dd{margin:2px 0 0}
+.hand{font-family:var(--hand)}
+.scribble{font:20px/1.3 var(--hand);color:var(--red);margin:14px 0 0;transform:rotate(-1.2deg);display:inline-block}
+.brief{font:22px var(--sans);color:var(--pencil);margin:24px 0 4px}
+.brief s{text-decoration-thickness:2px;text-decoration-color:var(--graphite)}
+.question{font:26px/1.3 var(--hand);color:#45413b;margin:0 0 10px;max-width:24ch}
+.margin-note{font:17px/1.4 var(--hand);color:var(--graphite);border-left:2px solid rgba(0,0,0,.15);padding:4px 0 4px 12px;margin:14px 0}
+
+/* sheet end: the edges that lead on */
+.sheet-end{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:30px;padding-top:16px;border-top:1px dashed rgba(0,0,0,.18)}
+.lift-btn{border:1px solid var(--ink);background:transparent;padding:10px 16px;font:15px var(--sans)}
+.lift-btn:hover{background:var(--ink);color:var(--paper)}
+.across{display:flex;gap:8px;flex-wrap:wrap}
+.across button{border:0;background:none;padding:6px 2px;font:14px var(--sans);color:var(--graphite);text-decoration:underline;text-underline-offset:3px}
+.across button:hover{color:var(--ink)}
+.bottom-note{font:14px var(--sans);color:var(--graphite);margin:0}
+
+/* edges of the sheets still underneath */
+.edges{position:relative;z-index:-1}
+.edge{display:block;margin:0 auto;height:18px;width:calc(100% - var(--i) * 14px);border:0;background:var(--paper-2);
+  box-shadow:0 2px 3px rgba(0,0,0,.12);text-align:right;padding:0 12px;font:10.5px/18px var(--mono);color:var(--graphite);
+  transform:rotate(calc(var(--i) * -.25deg + .2deg));position:relative}
+.edge:hover{background:#f3efe7;color:var(--ink)}
+
+/* first-visit hint and corner lift */
+.hint{position:absolute;right:28px;bottom:-34px;font:16px var(--hand);color:var(--graphite);margin:0;opacity:0;animation:hintIn .6s 2.1s forwards}
+.corner{position:absolute;right:0;bottom:0;width:0;height:0;pointer-events:none;
+  border-style:solid;border-width:0 0 0 0;border-color:transparent transparent #ddd7cb transparent;animation:cornerLift 1.4s 1.8s ease-in-out}
+@keyframes hintIn{to{opacity:1}}
+@keyframes cornerLift{0%,100%{border-width:0}40%,60%{border-width:0 0 26px 26px;filter:drop-shadow(-2px -2px 3px rgba(0,0,0,.15))}}
+.landed{font:13px var(--sans);background:#fffbe6;border:1px solid #e6d9a6;padding:8px 12px;margin:0 0 18px}
+
+/* pentimenti */
+.penti{position:relative;margin:6px 0}
+.penti{overflow:hidden}
+.penti .ghost{position:absolute;inset:0;opacity:.24;filter:grayscale(1)}
+.penti .inked{position:relative}
+.penti.callfirst .ghost{opacity:.45}
+.penti.callfirst .spacer{visibility:hidden}
+.optlist{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.optlist button{border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.5);padding:7px 12px;font:14px var(--sans)}
+.optlist button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.optlist .won{font:11px var(--mono);text-transform:uppercase;margin-left:6px;opacity:.75}
+.callfirst-toggle{display:inline-flex;gap:8px;align-items:center;font:14px var(--sans);color:var(--graphite);margin-top:12px}
+.verdict{font:15px var(--sans);background:rgba(255,255,255,.6);border-left:3px solid var(--ink);padding:8px 12px;margin:12px 0 0}
+
+/* shared ground */
+.ground{margin-top:24px;padding:14px 16px;border:1px dashed rgba(200,52,28,.5)}
+.ground p{margin:0 0 8px;font:13px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--red)}
+.ground button{border:0;background:var(--paper-2);padding:8px 12px;margin:0 8px 8px 0;font:15px var(--sans);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.ground button:hover{background:#fff}
+
+/* toaster toy */
+.toy{display:flex;align-items:center;gap:18px;margin:16px 0;flex-wrap:wrap}
+.toy button{border:2px solid var(--ink);background:#fff;padding:10px 16px;font:600 15px var(--sans)}
+.toy .count{font:15px var(--mono)}
+.pend{transform-origin:300px 300px}
+.ticking .pend{animation:swing .6s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+
+/* ---------- title block ---------- */
+#tb{position:fixed;right:16px;bottom:16px;width:330px;z-index:40;background:var(--paper);border:1.5px solid var(--ink);
+  font:11.5px/1.35 var(--mono);box-shadow:0 6px 18px rgba(0,0,0,.14);touch-action:pan-x}
+#tb button{background:none;border:0;padding:0;font:inherit}
+.tb-cell{border-bottom:1px solid var(--ink);padding:6px 9px}
+.tb-cell:last-child{border-bottom:0}
+.tb-proj{display:flex;justify-content:space-between;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.tb-ticks ol{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.tb-ticks li{flex:1}
+.tb-ticks button{display:block;width:100%;text-align:center;padding:2px 0!important}
+.tb-ticks .tick{display:block;height:6px;border:1px solid var(--ink);margin-bottom:3px;background:transparent}
+.tb-ticks .seen .tick{background:rgba(0,0,0,.18)}
+.tb-ticks [aria-current] .tick{background:var(--ink);transform:translateY(-2px)}
+.tb-ticks .tl{font-size:9.5px;letter-spacing:.02em}
+.tb-row{display:flex;justify-content:space-between;gap:8px}
+.tb-row button{text-decoration:underline;text-underline-offset:2px}
+.tb-actions{display:flex;gap:0;padding:0}
+.tb-actions button{flex:1;padding:8px 4px!important;border-right:1px solid var(--ink)!important;text-transform:uppercase;letter-spacing:.04em}
+.tb-actions button:last-child{border-right:0!important}
+.tb-actions button:hover{background:var(--ink);color:var(--paper)}
+.tb-hurry a{color:var(--red);text-decoration:none}
+.tb-hurry a:hover{text-decoration:underline}
+.tb-note{border-bottom:1px solid var(--ink);padding:10px;font:15px/1.4 var(--hand);background:#fbf9f4}
+.tb-note button{font:11px var(--mono)!important;text-decoration:underline;margin-top:6px}
+.tb-keys{color:var(--graphite);font-size:10px}
+
+/* ---------- plan chest ---------- */
+.chest h1{font:600 30px var(--sans);margin:0 0 6px}
+.cut{font:17px var(--serif);margin:0 0 26px}
+.cut a{color:var(--red)}
+.drawer{border:1.5px solid #3d3a35;background:#E7E2D7;margin:0 0 12px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.05)}
+.drawer summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;cursor:pointer}
+.drawer summary::-webkit-details-marker{display:none}
+.drawer summary .hand{font-size:21px}
+.drawer summary .meta{font:12px var(--mono);color:var(--graphite)}
+.drawer summary .pull{display:inline-block;width:46px;height:8px;border:1.5px solid #3d3a35;border-top:0;margin-left:12px;vertical-align:middle}
+.drawer[open] summary{border-bottom:1px solid rgba(0,0,0,.2)}
+.stacks{display:flex;flex-wrap:wrap;gap:14px;padding:16px 18px 18px}
+.stack{display:block;text-decoration:none;width:180px;background:none;border:0;padding:0;text-align:left}
+.stackdraw{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.stackdraw i{display:block;height:5px;background:var(--paper);box-shadow:0 1px 1px rgba(0,0,0,.25)}
+.stackdraw i:first-child{height:18px}
+.stackdraw.torn i:first-child{clip-path:polygon(0 30%,10% 0,20% 35%,32% 5%,45% 40%,58% 0,70% 30%,83% 5%,100% 35%,100% 100%,0 100%)}
+.stack b{display:block;font:600 15px var(--sans)}
+.stack small{font:12px var(--mono);color:var(--graphite)}
+.stack:hover b{text-decoration:underline}
+
+/* ---------- light table ---------- */
+#light{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(ellipse at center,#fffdf6 0%,#f4ecd6 55%,#d8cfb9 100%);animation:warm .4s ease-out}
+@keyframes warm{from{opacity:0;filter:brightness(.7)}}
+#light[hidden]{display:none}
+.composite{position:relative;width:min(900px,100%);aspect-ratio:600/360}
+.composite .layer{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.78}
+.layers{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.layers button{border:1px solid rgba(0,0,0,.35);background:rgba(255,255,255,.6);padding:8px 12px;font:13px var(--mono)}
+.light-head{font:13px var(--mono);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px;text-align:center}
+.light-close{position:absolute;top:16px;right:16px;border:1.5px solid var(--ink);background:var(--paper);padding:6px 12px;font:13px var(--mono)}
+
+/* ---------- lay it out & owner ---------- */
+.layout section{padding:22px 0;border-top:1px solid rgba(0,0,0,.14)}
+.layout h2{font:600 20px var(--sans);margin:0 0 8px}
+.layout .toggle{font:14px var(--sans);margin:0 0 10px}
+.layout .toggle a[aria-current]{font-weight:700;text-decoration:none}
+.owner .portrait{width:140px;float:right;margin:0 0 12px 18px}
+.owner dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:20px 0}
+.owner dt{font:12px var(--mono);text-transform:uppercase;color:var(--graphite)}
+.owner dd{margin:0}
+.owner h2{font:600 18px var(--sans);margin:26px 0 6px;clear:both}
+.copy{border:1px solid var(--ink);background:none;padding:2px 8px;font:12px var(--mono);margin-left:8px}
+
+/* ---------- transitions ---------- */
+.view.out-lift{animation:liftOut .3s ease-in forwards}
+@keyframes liftOut{to{transform:translateY(-62vh) rotate(-3deg) scale(.9);opacity:0}}
+.view.in-lift{animation:under .35s ease-out}
+@keyframes under{from{opacity:.45;transform:scale(.985)}}
+.view.out-lay{animation:fadeOut .28s ease forwards}
+.view.in-lay{animation:layIn .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes layIn{from{transform:translateY(-62vh) rotate(-3deg) scale(.9);opacity:0}}
+.view.out-next{animation:outNext .28s ease-in forwards}
+@keyframes outNext{to{transform:translateX(-45vw) rotate(-1.5deg);opacity:0}}
+.view.in-next{animation:inNext .32s ease-out}
+@keyframes inNext{from{transform:translateX(45vw) rotate(1.5deg);opacity:0}}
+.view.out-prev{animation:outPrev .28s ease-in forwards}
+@keyframes outPrev{to{transform:translateX(45vw) rotate(1.5deg);opacity:0}}
+.view.in-prev{animation:inPrev .32s ease-out}
+@keyframes inPrev{from{transform:translateX(-45vw) rotate(-1.5deg);opacity:0}}
+.view.out-fade{animation:fadeOut .22s ease forwards}
+.view.in-fade{animation:fadeIn .25s ease}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes fadeIn{from{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .view[class*="out-"],.view[class*="in-"]{animation:none!important}
+  .hint{animation:none;opacity:1}
+  .corner{animation:none}
+  .ticking .pend{animation:none}
+  #light{animation:none}
+}
+
+/* ---------- phones ---------- */
+@media (max-width:720px){
+  body{padding:calc(var(--strips) + 14px) 8px 200px}
+  .sheet{padding:26px 20px 24px;min-height:calc(100vh - var(--strips) - 120px)}
+  .sheet h1{font-size:23px}
+  .stage-top h1{font-size:27px}
+  .lead{font-size:16.5px}
+  .stage-top .lead{font-size:18px}
+  .strip{height:16px;font-size:10px;line-height:16px;width:calc(100% - 16px)}
+  #tb{left:0;right:0;bottom:0;width:auto;border-width:1.5px 0 0;box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+  .tb-keys{display:none}
+  .hint{right:8px;bottom:-30px;font-size:14px}
+  .owner .portrait{width:96px}
+  .stack{width:calc(50% - 7px)}
+}
+</style>
+</head>
+<body>
+<div id="strips" aria-label="Sheets you have lifted"></div>
+<main id="main"></main>
+<aside id="tb" aria-label="Title block"></aside>
+<div id="light" role="dialog" aria-modal="true" aria-label="Light table" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= content (placeholders) ================= */
+const OWNER = '[Your name]';
+const STAGES = ['top','made','chose','explored','asked','noticed'];
+const EDGE = {top:'how it ended', made:'how I made it', chose:'how I chose', explored:'what I tried', asked:'the question I asked', noticed:'what I noticed first'};
+const NOTES = {
+  top:'I only call it finished once someone outside the team has used it.',
+  made:'I build the roughest thing that can be tested, then the real thing with the people who will look after it.',
+  chose:'I choose by killing my favourite first. If it survives that, it might survive the client.',
+  explored:'At least six options. The first three are always the obvious ones.',
+  asked:'I rewrite the brief as a question before I draw anything.',
+  noticed:'Almost everything starts with something I saw on the way to somewhere else.'
+};
+const ROOTS = {
+  'full-hands':{title:"Everybody's hands are full"},
+  'waiting':{title:'Waiting is a material'},
+  'labels-lie':{title:'Labels lie'}
+};
+const PIECES = [
+ {id:'coop-checkout',kind:'case',title:'Co-op checkout',year:2025,root:'full-hands',accent:'#2E7D5B',
+  outcome:'A third fewer people gave up at the till.',
+  facts:[['Role','Lead designer'],['Team','1 PM, 1 developer'],['Time','10 weeks'],['Result','Drop-off 34% → 22%']],
+  sheets:{
+   top:{lead:'Pickup orders stopped asking for an address. You pay first; details come after, and only if they are needed.'},
+   made:{lead:"Two sprints with the co-op's only developer. We tested in the browser from day three, on members' own phones."},
+   chose:{lead:'Three directions made it to testing.',options:[
+     {name:'Pay first, ask later',win:true,note:'People finished paying before we asked for anything. Testing agreed: fastest, and the fewest people gave up.'},
+     {name:'One long form',note:'Familiar, but everyone stalled at the address field, which was the problem we started with.'},
+     {name:'Smart guess',note:'Too clever. In testing, people hunted for the total.'}]},
+   explored:{lead:'Forty thumbnails in two afternoons. Most were crossed out by the end of the first.'},
+   asked:{brief:'Improve address entry',question:'Why does a pickup order need an address at all?',lead:'The brief asked for a better form. The better question removed the form.'},
+   noticed:{lead:'A woman at a bus stop, ordering with one thumb, a bag of shopping in her other hand.',scribble:"Everybody's hands are full."}
+  }},
+ {id:'clinic-waiting',kind:'case',title:'Clinic waiting room',year:2024,root:'waiting',accent:'#C9772B',
+  outcome:'Patients stopped asking the front desk "how much longer?"',
+  facts:[['Role','Service designer'],['Team','2 designers, clinic staff'],['Time','4 months'],['Result','Front-desk interruptions halved']],
+  sheets:{
+   top:{lead:'A waiting-room screen that shows honest ranges ("15–25 min") instead of a queue number, and a text message when you are next.'},
+   made:{lead:'Paper prototypes taped to the wall for a week, then a cheap screen with a spreadsheet behind it.'},
+   chose:{lead:'Two ways to show waiting.',options:[
+     {name:'Honest ranges',win:true,note:'People trusted a range more than an exact number that kept changing.'},
+     {name:'Queue position',note:'"You are 7th" felt precise until someone urgent jumped the queue.'}]},
+   asked:{brief:'Make the wait feel shorter',question:'What would make the wait feel fair?',lead:'Shorter was not in our power. Fair was.'},
+   noticed:{lead:'Everyone in the room looked up every time the door opened.',scribble:'Waiting is a material.'}
+  }},
+ {id:'full-hands',kind:'art',title:'Full Hands, linocuts',year:2025,root:'full-hands',accent:'#1F3F8F',
+  outcome:'Six prints of queues of people with their arms full.',
+  facts:[['Medium','Linocut, two blocks'],['Size','A3, edition of 20'],['Year','2025']],
+  sheets:{
+   top:{lead:'Deep blue on cream. Six prints, one queue each.'},
+   made:{lead:'Carved over three weekends. The first block cracked; the second is the one you see.'},
+   chose:{lead:'Compositions that lost.',options:[
+     {name:'The long queue',win:true,note:'The one I printed: the repetition does the talking.'},
+     {name:'One close figure',note:'Beautiful, but it became a portrait and lost the crowd.'},
+     {name:'From above',note:'A clever angle with no faces, so no feeling.'}]},
+   noticed:{lead:'The same bus-stop photo, now with a pencil sketch traced over it.',scribble:'Draw the bags, not the people.'}
+  }},
+ {id:'pharmacy-labels',kind:'case',title:'Pharmacy labels',year:2023,root:'labels-lie',accent:'#7A3E9D',
+  outcome:'Fewer dosing mix-ups in a three-pharmacy pilot.',
+  facts:[['Role','Product designer'],['Team','Pharmacist partner, 1 developer'],['Time','6 weeks'],['Result','Fewer mix-ups in the pilot']],
+  sheets:{
+   top:{lead:'Labels that lead with when to take it, in plain words, before the drug name.'},
+   chose:{lead:'Two layouts went to the pilot.',options:[
+     {name:'When first',win:true,note:'People read the top line and stopped, so the top line had to be the instruction.'},
+     {name:'Name first',note:'The regulator’s favourite. Patients skipped straight past it.'}]},
+   explored:{lead:'Twenty-two layouts printed on sticker paper and stuck on real bottles.'},
+   noticed:{lead:"My grandmother's kitchen shelf: every bottle relabelled in her own handwriting.",scribble:'Labels lie.'}
+  }},
+ {id:'waiting-blue',kind:'art',title:'Waiting, in blue',year:2024,root:'waiting',accent:'#1F3F8F',
+  outcome:'Risograph prints drawn in waiting rooms.',
+  facts:[['Medium','Risograph, one ink'],['Size','A4'],['Year','2024']],
+  sheets:{
+   top:{lead:'One blue ink, from sketches made while waiting.'},
+   chose:{lead:'Two croppings.',options:[
+     {name:'The empty chair',win:true,note:'The absence says more than the people.'},
+     {name:'The full room',note:'Too busy to feel the wait.'}]},
+   noticed:{lead:'Drawings made on the backs of appointment cards.',scribble:'Waiting rooms all have the same chairs.'}
+  }},
+ {id:'one-thumb-keyboard',kind:'play',title:'One-thumb keyboard',year:2025,root:'full-hands',accent:'#2E7D5B',
+  outcome:'Unfinished, on purpose.',facts:[['Kind','Toy, unfinished'],['Year','2025']],
+  sheets:{
+   made:{lead:'A keyboard that lives in the bottom third of the screen. It mostly works. I stopped here.'},
+   noticed:{lead:'Same bus stop. Same thumb.',scribble:'What if the keyboard came to the thumb?'}
+  }},
+ {id:'toaster-metronome',kind:'play',title:'A toaster that keeps tempo',year:2024,root:'waiting',accent:'#C9772B',toy:true,
+  outcome:'Unfinished, on purpose.',facts:[['Kind','Toy, unfinished'],['Year','2024']],
+  sheets:{
+   made:{lead:'Press the lever. It ticks until the toast is done. Abandoned at Made, still ticking.'},
+   explored:{lead:'Four rhythms and a bell. The bell lost.'},
+   noticed:{lead:'Standing in the kitchen, tapping my foot, waiting for toast.',scribble:'Waiting has a tempo.'}
+  }}
+];
+const CUT = ['coop-checkout','clinic-waiting','full-hands'];
+const byId = {}; PIECES.forEach(p => byId[p.id] = p);
+
+/* ================= helpers ================= */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stagesOf = p => STAGES.filter(s => p.sheets[s]);
+const firstStage = p => stagesOf(p)[0];
+const label = (p, s) => s === 'top' ? (p.kind === 'art' ? 'Finished' : 'Tested') : s[0].toUpperCase() + s.slice(1);
+const kindName = k => ({case:'case study', art:'art', play:'play'}[k]);
+function rotFor(id, s){ let h = 0; for (const c of id + s) h = (h * 31 + c.charCodeAt(0)) | 0; return ((Math.abs(h) % 9) - 4) / 10; }
+function rng(str){
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++){ h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+  let a = h >>> 0;
+  return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+const seen = new Set(JSON.parse(localStorage.getItem('ud_seen') || '[]'));
+function markSeen(k){ if (!seen.has(k)){ seen.add(k); localStorage.setItem('ud_seen', JSON.stringify([...seen])); } }
+
+/* ================= drawings (generated placeholders) ================= */
+const W = 600, H = 360;
+const svg = (inner, extra = '') => `<svg class="vis" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false" ${extra}>${inner}</svg>`;
+function wob(r, x1, y1, x2, y2, a = 1.6){
+  let d = `M${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  for (let i = 1; i <= 6; i++){ const t = i / 6; d += ` L${(x1 + (x2 - x1) * t + (r() - .5) * a).toFixed(1)} ${(y1 + (y2 - y1) * t + (r() - .5) * a).toFixed(1)}`; }
+  return d;
+}
+function screens(p, r){
+  let s = '';
+  [70, 230, 390].forEach((x, i) => {
+    const y = i === 1 ? 18 : 34;
+    s += `<rect x="${x}" y="${y}" width="140" height="290" rx="18" fill="#fff" stroke="#222" stroke-width="2"/>`;
+    s += `<rect x="${x + 12}" y="${y + 18}" width="116" height="28" rx="5" fill="${p.accent}"/>`;
+    for (let k = 0; k < 4; k++){
+      s += `<rect x="${x + 12}" y="${y + 62 + k * 38}" width="${(56 + r() * 60).toFixed(0)}" height="10" rx="3" fill="#d6d0c4"/>`;
+      s += `<rect x="${x + 12}" y="${y + 78 + k * 38}" width="${(36 + r() * 56).toFixed(0)}" height="8" rx="3" fill="#ebe6dc"/>`;
+    }
+    s += `<rect x="${x + 12}" y="${y + 236}" width="116" height="36" rx="18" fill="${i === 2 ? '#F2B33D' : p.accent}"/>`;
+  });
+  return svg(s);
+}
+function print(p, r){
+  let s = `<rect x="40" y="14" width="520" height="332" fill="#F3EBDD"/>`;
+  const n = 7;
+  for (let i = 0; i < n; i++){
+    const x = 78 + i * 74 + (r() - .5) * 8, lean = (r() - .5) * 6;
+    s += `<circle cx="${x + lean}" cy="${118 + r() * 8}" r="17" fill="${p.accent}"/>`;
+    s += `<path d="M${x - 24} 300 Q${x - 26} 150 ${x + lean} 142 Q${x + 26} 150 ${x + 24} 300 Z" fill="${p.accent}"/>`;
+    s += `<rect x="${x - 30 + r() * 10}" y="${176 + r() * 20}" width="${26 + r() * 10}" height="${30 + r() * 16}" rx="3" fill="${p.accent}" stroke="#F3EBDD" stroke-width="2"/>`;
+    for (let k = 0; k < 5; k++){ const yy = 160 + r() * 130; s += `<path d="${wob(r, x - 14, yy, x - 2 + r() * 14, yy + 3, 2)}" stroke="#F3EBDD" stroke-width="1.3" fill="none"/>`; }
+  }
+  s += `<path d="M48 302 L552 302" stroke="${p.accent}" stroke-width="5"/>`;
+  return svg(s);
+}
+function blueprint(p, r){
+  const b = '#1F4E9C';
+  let s = '';
+  for (let x = 0; x <= W; x += 24) s += `<path d="M${x} 0V${H}" stroke="${b}" stroke-opacity=".10"/>`;
+  for (let y = 0; y <= H; y += 24) s += `<path d="M0 ${y}H${W}" stroke="${b}" stroke-opacity=".10"/>`;
+  [[90, 40], [330, 60]].forEach(([x, y], i) => {
+    s += `<rect x="${x}" y="${y}" width="170" height="270" rx="14" fill="none" stroke="${b}" stroke-width="1.6"/>`;
+    for (let k = 0; k < 6; k++) s += `<path d="${wob(r, x + 16, y + 34 + k * 30, x + 40 + r() * 110, y + 34 + k * 30, 1.2)}" stroke="${b}" stroke-width="1.3" fill="none"/>`;
+    s += `<rect x="${x + 16}" y="${y + 222}" width="138" height="30" rx="15" fill="none" stroke="${b}" stroke-width="1.6"/>`;
+    s += `<text x="${x}" y="${y - 10}" font-family="Consolas,monospace" font-size="13" fill="${b}">v${i + 2} · ${i ? 'pay → done' : 'tap → pay'}</text>`;
+  });
+  s += `<path d="M266 190 C292 170 304 170 326 182" stroke="${b}" stroke-width="1.6" fill="none"/><path d="M318 174 L327 183 L315 186" stroke="${b}" stroke-width="1.6" fill="none"/>`;
+  return svg(s);
+}
+function toaster(){
+  return `<svg class="vis" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">
+    <rect x="190" y="150" width="220" height="150" rx="30" fill="none" stroke="#1F4E9C" stroke-width="2"/>
+    <rect x="232" y="138" width="56" height="14" rx="4" fill="none" stroke="#1F4E9C" stroke-width="2"/>
+    <rect x="312" y="138" width="56" height="14" rx="4" fill="none" stroke="#1F4E9C" stroke-width="2"/>
+    <rect x="410" y="210" width="26" height="10" fill="#1F4E9C"/>
+    <g class="pend"><path d="M300 300 L300 168" stroke="#C8341C" stroke-width="3"/><circle cx="300" cy="178" r="9" fill="#C8341C"/></g>
+    <text x="190" y="330" font-family="Consolas,monospace" font-size="13" fill="#1F4E9C">fig. 2 · pendulum in the slot</text></svg>`;
+}
+function option(p, i, r){
+  let s = '';
+  if (p.kind === 'art'){
+    s += `<rect x="150" y="20" width="300" height="320" fill="none" stroke="#111" stroke-width="2"/>`;
+    if (i === 0){ for (let k = 0; k < 6; k++){ const x = 180 + k * 44; s += `<circle cx="${x}" cy="150" r="10" fill="#111"/><path d="M${x - 14} 300 Q${x} 160 ${x + 14} 300Z" fill="#111"/>`; } }
+    else if (i === 1){ s += `<circle cx="300" cy="120" r="44" fill="#111"/><path d="M220 340 Q300 150 380 340Z" fill="#111"/><rect x="230" y="210" width="50" height="60" fill="#111" stroke="#fff" stroke-width="3"/>`; }
+    else { for (let k = 0; k < 9; k++) s += `<circle cx="${190 + (k % 3) * 110}" cy="${80 + Math.floor(k / 3) * 95}" r="${18 + r() * 8}" fill="none" stroke="#111" stroke-width="3"/>`; }
+    return svg(s);
+  }
+  s += `<rect x="215" y="14" width="170" height="330" rx="18" fill="#fff" stroke="#111" stroke-width="2.2"/>`;
+  if (i === 0){
+    s += `<rect x="235" y="60" width="90" height="26" fill="#111"/><rect x="235" y="96" width="130" height="8" fill="#888"/><rect x="235" y="112" width="110" height="8" fill="#888"/>`;
+    s += `<rect x="232" y="276" width="136" height="44" rx="22" fill="#111"/>`;
+  } else if (i === 1){
+    for (let k = 0; k < 8; k++) s += `<rect x="235" y="${48 + k * 30}" width="130" height="20" fill="none" stroke="#111" stroke-width="1.6"/>`;
+  } else {
+    for (let k = 0; k < 6; k++) s += `<rect x="${235 + (k % 2) * 68}" y="${48 + Math.floor(k / 2) * 84}" width="60" height="72" rx="6" fill="none" stroke="#111" stroke-width="1.8"/>`;
+  }
+  return svg(s);
+}
+function thumbs(p, r){
+  let s = '';
+  for (let row = 0; row < 4; row++) for (let c = 0; c < 6; c++){
+    const x = 18 + c * 96, y = 16 + row * 86;
+    s += `<path d="${wob(r, x, y, x + 80, y, 1.4)} ${wob(r, x + 80, y, x + 80, y + 60, 1.4).replace('M', 'L')} ${wob(r, x + 80, y + 60, x, y + 60, 1.4).replace('M', 'L')} Z" stroke="#5b5751" stroke-width="1.2" fill="none"/>`;
+    for (let k = 0; k < 3; k++){ const yy = y + 14 + k * 14; s += `<path d="${wob(r, x + 8, yy, x + 20 + r() * 52, yy, 2.4)}" stroke="#7c766d" stroke-width="1" fill="none"/>`; }
+    if (r() < .62) s += `<path d="${wob(r, x - 4, y - 4, x + 84, y + 64, 3)}" stroke="#4a4640" stroke-width="1.4" fill="none"/>`;
+  }
+  return svg(s);
+}
+function askedSvg(sh){
+  return svg(`<text x="40" y="120" font-family="Segoe UI,Arial" font-size="34" fill="#857f76">${esc(sh.brief)}</text>
+    <path d="M36 108 L${44 + sh.brief.length * 17} 112" stroke="#5b5751" stroke-width="3"/>
+    <text x="40" y="210" font-family="Segoe Print,Bradley Hand,cursive" font-size="24" fill="#45413b">${esc(sh.question)}</text>`);
+}
+function noticedSvg(p, r){
+  let s = `<rect x="60" y="16" width="480" height="326" fill="#E4E0D8"/>`;
+  for (let k = 0; k < 70; k++){ const x = 60 + r() * 470, y = 16 + r() * 316; s += `<path d="M${x.toFixed(0)} ${y.toFixed(0)} l${(8 + r() * 14).toFixed(0)} -${(4 + r() * 6).toFixed(0)}" stroke="#a39d92" stroke-width=".8"/>`; }
+  s += `<path d="${wob(r, 150, 330, 150, 60, 2)}" stroke="#6d675e" stroke-width="3" fill="none"/><rect x="116" y="52" width="70" height="40" fill="none" stroke="#6d675e" stroke-width="2"/>`;
+  s += `<circle cx="330" cy="104" r="22" fill="none" stroke="#5b5751" stroke-width="2"/>`;
+  s += `<path d="${wob(r, 330, 126, 326, 250, 2)} ${wob(r, 326, 250, 300, 334, 2).replace('M', 'L')}" stroke="#5b5751" stroke-width="2" fill="none"/>`;
+  s += `<path d="${wob(r, 326, 250, 356, 334, 2)}" stroke="#5b5751" stroke-width="2" fill="none"/>`;
+  s += `<path d="${wob(r, 330, 150, 380, 182, 2)}" stroke="#5b5751" stroke-width="2" fill="none"/><rect x="378" y="170" width="16" height="26" rx="3" fill="none" stroke="#5b5751" stroke-width="2"/>`;
+  s += `<path d="${wob(r, 328, 150, 286, 214, 2)}" stroke="#5b5751" stroke-width="2" fill="none"/><rect x="258" y="212" width="40" height="46" rx="4" fill="none" stroke="#5b5751" stroke-width="2"/>`;
+  s += `<ellipse cx="388" cy="182" rx="34" ry="28" fill="none" stroke="#C8341C" stroke-width="2.2" transform="rotate(-12 388 182)"/>`;
+  s += `<path d="${wob(r, 420, 168, 488, 96, 2)}" stroke="#C8341C" stroke-width="2" fill="none"/><path d="M476 96 L490 94 L486 108" stroke="#C8341C" stroke-width="2" fill="none"/>`;
+  s += `<text x="68" y="334" font-family="Consolas,monospace" font-size="12" fill="#6d675e">photo · placeholder</text>`;
+  return svg(s);
+}
+function visualFor(p, s){
+  const r = rng(p.id + s), sh = p.sheets[s];
+  if (s === 'top') return p.kind === 'art' ? print(p, r) : screens(p, r);
+  if (s === 'made') return p.toy ? toaster() : blueprint(p, r);
+  if (s === 'chose') return option(p, sh.options.findIndex(o => o.win), r);
+  if (s === 'explored') return thumbs(p, r);
+  if (s === 'asked') return askedSvg(sh);
+  return noticedSvg(p, r);
+}
+
+/* ================= state ================= */
+let route = null, lastSheet = null, noteOpen = false, lightOpen = false, callFirst = false;
+const choseState = {};
+let initial = true, timer = null;
+let tickTimer = null, ticks = 0;
+
+function parse(){
+  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  if (!parts.length) return {view:'sheet', piece:PIECES[0].id, stage:firstStage(PIECES[0])};
+  if (parts[0] === 'chest') return {view:'chest'};
+  if (parts[0] === 'drawn-by') return {view:'owner'};
+  const p = byId[parts[0]];
+  if (!p) return {view:'chest'};
+  if (parts[1] === 'layout' || parts[1] === 'layout-origin') return {view:'layout', piece:p.id, origin:parts[1] === 'layout-origin'};
+  return {view:'sheet', piece:p.id, stage:stagesOf(p).includes(parts[1]) ? parts[1] : firstStage(p)};
+}
+function go(path){ location.hash = '#/' + path; }
+
+function direction(a, b){
+  if (!a) return 'none';
+  if (a.view === 'sheet' && b.view === 'sheet'){
+    if (a.piece === b.piece){ return STAGES.indexOf(b.stage) > STAGES.indexOf(a.stage) ? 'lift' : 'lay'; }
+    const ia = PIECES.findIndex(p => p.id === a.piece), ib = PIECES.findIndex(p => p.id === b.piece);
+    return ib > ia ? 'next' : 'prev';
+  }
+  return 'fade';
+}
+function across(p, stage, dir){
+  const n = PIECES.length, i0 = PIECES.indexOf(p);
+  for (let k = 1; k < n; k++){
+    const q = PIECES[(i0 + dir * k + n * 2) % n];
+    if (q.sheets[stage]) return q;
+  }
+  return null;
+}
+
+/* ================= renderers ================= */
+function strips(r){
+  const el = document.getElementById('strips');
+  if (r.view !== 'sheet'){ el.innerHTML = ''; document.body.style.setProperty('--strips', '0px'); return; }
+  const p = byId[r.piece], st = stagesOf(p), i = st.indexOf(r.stage);
+  el.innerHTML = st.slice(0, i).map(s =>
+    `<button class="strip" data-go="${p.id}/${s}" aria-label="Lay down to ${label(p, s)}">${label(p, s)} · ${esc(p.title)}${s === 'top' ? ' · ' + esc(p.outcome) : ''}</button>`).join('');
+  const h = matchMedia('(max-width:720px)').matches ? 16 : 20;
+  document.body.style.setProperty('--strips', (i * h) + 'px');
+}
+
+function sheetBody(p, s, opts = {}){
+  const sh = p.sheets[s];
+  let h = '';
+  if (s === 'top'){
+    const under = stagesOf(p)[1];
+    h += `<div class="fig">${under ? `<div class="showthrough">${visualFor(p, under)}</div>` : ''}${visualFor(p, 'top')}</div>`;
+    h += `<p class="lead">${esc(sh.lead)}</p>`;
+    h += `<dl class="facts">${p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  } else if (s === 'made'){
+    h += `<div class="fig">${visualFor(p, s)}</div><p class="lead">${esc(sh.lead)}</p>`;
+    if (p.toy && !opts.flat) h += `<div class="toy"><button data-act="toast" aria-pressed="${!!tickTimer}">${tickTimer ? 'Pop the toast' : 'Press the lever'}</button><span class="count" aria-live="polite">${tickTimer ? 'tick ' + ticks : 'not ticking'}</span></div>`;
+  } else if (s === 'chose'){
+    h += opts.flat ? choseFlat(p, sh) : chose(p, sh);
+  } else if (s === 'explored'){
+    h += `<div class="fig">${visualFor(p, s)}</div><p class="lead">${esc(sh.lead)}</p>`;
+  } else if (s === 'asked'){
+    h += `<p class="brief"><span class="vh">The brief said: </span><s>${esc(sh.brief)}</s></p><p class="question"><span class="vh">The question I asked instead: </span>${esc(sh.question)}</p><p class="lead">${esc(sh.lead)}</p>`;
+  } else if (s === 'noticed'){
+    h += `<div class="fig">${visualFor(p, s)}</div><p class="lead">${esc(sh.lead)}</p><p class="scribble">${esc(sh.scribble)}</p>`;
+    if (!opts.flat){
+      const sib = PIECES.filter(q => q.root === p.root && q.id !== p.id);
+      if (sib.length) h += `<div class="ground"><p>Also grew from this · ${esc(ROOTS[p.root].title)}</p>${sib.map(q => `<button data-go="${q.id}/noticed">${esc(q.title)} <small>· ${kindName(q.kind)}</small></button>`).join('')}</div>`;
+    }
+  }
+  return h;
+}
+
+function chose(p, sh){
+  const opts = sh.options, win = opts.findIndex(o => o.win);
+  const st = choseState[p.id] || (choseState[p.id] = {focus:null, picked:null});
+  const hiding = callFirst && st.picked === null;
+  const front = hiding ? -1 : (st.focus !== null ? st.focus : win);
+  const r = rng(p.id + 'chose');
+  let layers = '';
+  let g = 0;
+  opts.forEach((o, i) => {
+    if (i === front) return;
+    const k = front < 0 ? g - 1 : g;   // when your-call-first hides my pick, the first option sits in the middle
+    const side = k % 2 ? 1 : -1, dist = k < 0 ? 0 : 24 + Math.floor(k / 2) * 8;
+    layers += `<div class="ghost" style="transform:translate(${side * dist}%,${4 + g * 2}%) rotate(${side * (2.5 + g)}deg)">${option(p, i, r)}</div>`;
+    g++;
+  });
+  layers += front >= 0 ? `<div class="inked">${option(p, front, r)}</div>` : `<div class="spacer">${option(p, 0, r)}</div>`;
+  let h = `<p class="lead">${esc(sh.lead)}</p><figure class="penti${hiding ? ' callfirst' : ''}" aria-hidden="true">${layers}</figure>`;
+  if (hiding){
+    h += `<p class="margin-note">Your call first: which one would you ship?</p>`;
+    h += `<ul class="optlist">${opts.map((o, i) => `<li><button data-act="pick" data-i="${i}">${String.fromCharCode(65 + i)} · ${esc(o.name)}</button></li>`).join('')}</ul>`;
+  } else {
+    h += `<ul class="optlist" aria-label="Options">${opts.map((o, i) => `<li><button data-act="opt" data-i="${i}" aria-pressed="${i === front}">${String.fromCharCode(65 + i)} · ${esc(o.name)}${o.win ? '<span class="won">chosen</span>' : ''}</button></li>`).join('')}</ul>`;
+    h += `<p class="margin-note">${opts[front].win ? 'Chosen. ' : 'Lost. '}${esc(opts[front].note)}</p>`;
+    if (st.picked !== null){
+      const mine = opts[st.picked];
+      h += `<p class="verdict">You picked ${esc(mine.name)}. I picked ${esc(opts[win].name)}. ${st.picked === win ? 'Testing agreed with both of us.' : 'Testing sided with mine. Tap yours to see why it lost.'}</p>`;
+    }
+  }
+  h += `<label class="callfirst-toggle"><input type="checkbox" data-act="callfirst" ${callFirst ? 'checked' : ''}> Your call first (hide my choice until you pick)</label>`;
+  return h;
+}
+function choseFlat(p, sh){
+  return `<p class="lead">${esc(sh.lead)}</p><ul>${sh.options.map(o => `<li><b>${esc(o.name)}</b>${o.win ? ' (chosen)' : ' (lost)'}: ${esc(o.note)}</li>`).join('')}</ul>`;
+}
+
+function sheetView(r){
+  const p = byId[r.piece], st = stagesOf(p), i = st.indexOf(r.stage), s = r.stage;
+  const next = st[i + 1];
+  const right = across(p, s, 1), left = across(p, s, -1);
+  markSeen(p.id + '/' + s);
+  const firstVisit = s === st[0] && !localStorage.getItem('ud_lifted') && next;
+  let h = `<div class="view">`;
+  h += `<article class="sheet stage-${s}${i === 0 && !p.sheets.top ? ' torn' : ''}" style="--rot:${rotFor(p.id, s)}deg" aria-labelledby="h1">`;
+  if (initial && i > 0 && !sessionStorage.getItem('ud_landed')){
+    sessionStorage.setItem('ud_landed', '1');
+    h += `<p class="landed">You've landed mid-stack. Lay sheets down ↑ to see how it ended; lift ↓ to see where it began.</p>`;
+  }
+  h += `<p class="eyebrow">${esc(p.title)} · ${label(p, s)} · ${kindName(p.kind)} · ${p.year}</p>`;
+  h += `<h1 id="h1" tabindex="-1">${s === 'top' ? esc(p.title) + '. ' + esc(p.outcome) : esc(p.title) + ': ' + EDGE[s]}</h1>`;
+  if (i === 0 && !p.sheets.top) h += `<p class="bottom-note">No finished sheet: this one is unfinished, on purpose.</p>`;
+  h += sheetBody(p, s);
+  h += `<div class="sheet-end">`;
+  h += next ? `<button class="lift-btn" data-go="${p.id}/${next}">Underneath: ${EDGE[next]} ↓</button>` : `<p class="bottom-note">This is the bottom of the stack. Everything above grew from this.</p>`;
+  h += `<div class="across">`;
+  if (left && left !== right) h += `<button data-go="${left.id}/${s}" aria-label="Previous piece, same sheet: ${esc(left.title)}">← ${esc(left.title)}</button>`;
+  if (right) h += `<button data-go="${right.id}/${s}" aria-label="Same sheet in the next piece: ${esc(right.title)}">${s === 'top' ? 'Next finished piece' : cap(EDGE[s]) + ' elsewhere'}: ${esc(right.title)} →</button>`;
+  h += `</div></div>`;
+  if (firstVisit) h += `<span class="corner"></span><p class="hint" aria-hidden="true">Everything here has a drawing underneath. Lift a sheet ↓</p>`;
+  h += `</article>`;
+  const below = st.slice(i + 1);
+  if (below.length) h += `<div class="edges">${below.map((b, k) => `<button class="edge" style="--i:${k + 1}" data-go="${p.id}/${b}" tabindex="-1" aria-hidden="true">${label(p, b)}</button>`).join('')}</div>`;
+  h += `</div>`;
+  return h;
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+function chestView(){
+  const drawers = Object.keys(ROOTS).map(k => ({title:ROOTS[k].title, items:PIECES.filter(p => p.root === k)}));
+  drawers.push({title:'Unfinished, on purpose', items:PIECES.filter(p => p.kind === 'play')});
+  let h = `<div class="view"><article class="sheet chest" aria-labelledby="h1"><p class="eyebrow">Plan chest · everything, by what I keep noticing</p>`;
+  h += `<h1 id="h1" tabindex="-1">Plan chest</h1>`;
+  h += `<p class="cut">If you only have a minute, these are the three I'd show you first: ${CUT.map(id => `<a href="#/${id}/${firstStage(byId[id])}">${esc(byId[id].title)}</a>`).join(', ')}.</p>`;
+  drawers.forEach((d, n) => {
+    h += `<details class="drawer"${n === 0 ? ' open' : ''}><summary><span class="hand">${esc(d.title)}</span><span class="meta">${d.items.length} ${d.items.length === 1 ? 'stack' : 'stacks'}<span class="pull"></span></span></summary><div class="stacks">`;
+    d.items.forEach(p => {
+      const st = stagesOf(p), got = st.filter(s => seen.has(p.id + '/' + s)).length;
+      h += `<a class="stack" href="#/${p.id}/${st[0]}"><span class="stackdraw${p.sheets.top ? '' : ' torn'}" aria-hidden="true">${st.map(() => '<i></i>').join('')}</span><b>${esc(p.title)}</b><small>${kindName(p.kind)} · ${p.year} · ${st.length} sheets${got ? ` · ✓ ${got} seen` : ''}</small></a>`;
+    });
+    h += `</div></details>`;
+  });
+  h += `</article></div>`;
+  return h;
+}
+
+function layoutView(r){
+  const p = byId[r.piece];
+  let st = stagesOf(p); if (r.origin) st = st.slice().reverse();
+  let h = `<div class="view"><article class="sheet layout" aria-labelledby="h1"><p class="eyebrow">${esc(p.title)} · laid out on one page</p>`;
+  h += `<h1 id="h1" tabindex="-1">${esc(p.title)}: the whole stack</h1>`;
+  h += `<p class="toggle"><a href="#/${p.id}/layout" ${!r.origin ? 'aria-current="true"' : ''}>Outcome first</a> · <a href="#/${p.id}/layout-origin" ${r.origin ? 'aria-current="true"' : ''}>Origin first</a> · <a href="#/${p.id}/${firstStage(p)}">Back to the stack</a></p>`;
+  st.forEach(s => { h += `<section class="stage-${s}"><h2>${label(p, s)}: ${EDGE[s]}</h2>${sheetBody(p, s, {flat:true})}</section>`; });
+  h += `</article></div>`;
+  return h;
+}
+
+function ownerView(){
+  return `<div class="view"><article class="sheet owner stage-top" aria-labelledby="h1"><p class="eyebrow">drawn by · the person behind every sheet</p>
+  <svg class="portrait" viewBox="0 0 140 160" aria-hidden="true"><rect width="140" height="160" fill="#E4E0D8"/><circle cx="70" cy="62" r="30" fill="none" stroke="#5b5751" stroke-width="2"/><path d="M22 160 Q70 92 118 160" fill="none" stroke="#5b5751" stroke-width="2"/><text x="8" y="152" font-family="Consolas,monospace" font-size="9" fill="#6d675e">portrait</text></svg>
+  <h1 id="h1" tabindex="-1">Hi, I'm ${esc(OWNER)}.</h1>
+  <p class="lead">Placeholder: a few sentences in your own voice about who you are and what you keep noticing.</p>
+  <dl><dt>Email</dt><dd>hello@example.com<button class="copy" data-act="copy">Copy</button></dd>
+  <dt>CV</dt><dd><a href="#/drawn-by">CV (PDF, placeholder)</a></dd>
+  <dt>Now</dt><dd>Taking on projects from March (placeholder)</dd></dl>
+  <h2>Underneath</h2><p>How I work day to day · What I say no to · The questions I keep asking · My oldest obsession <span class="bottom-note">(sheets to write)</span></p>
+  </article></div>`;
+}
+
+function titleBlock(r){
+  const tb = document.getElementById('tb');
+  if (r.view === 'sheet'){
+    const p = byId[r.piece], st = stagesOf(p), i = st.indexOf(r.stage);
+    tb.innerHTML =
+      (noteOpen ? `<div class="tb-note" id="stagenote">${esc(NOTES[r.stage])}<br><button data-go="${(across(p, r.stage, 1) || p).id}/${r.stage}">Flip through every ${label(p, r.stage)} sheet →</button></div>` : '') +
+      `<div class="tb-cell tb-proj"><span>${esc(p.title)}</span><span>${p.year}</span></div>` +
+      `<nav class="tb-cell tb-ticks" aria-label="Sheets in this stack"><ol>${st.map(s => `<li class="${seen.has(p.id + '/' + s) ? 'seen' : ''}"><button data-go="${p.id}/${s}" ${s === r.stage ? 'aria-current="step"' : ''}><span class="tick"></span><span class="tl">${label(p, s)}</span></button></li>`).join('')}</ol></nav>` +
+      `<div class="tb-cell tb-row"><button data-act="note" aria-expanded="${noteOpen}" aria-controls="stagenote">${label(p, r.stage)} · sheet ${i + 1} of ${st.length}</button><button data-go="drawn-by">drawn by ${esc(OWNER)}</button></div>` +
+      `<div class="tb-cell tb-actions"><button data-act="light">Light on</button><button data-go="${p.id}/layout">Lay it out</button><button data-go="chest">Plan chest</button></div>` +
+      `<div class="tb-cell tb-row tb-hurry"><a href="#/chest">In a hurry? The three I'd show first →</a><span class="tb-keys">J/K · ←/→ · Esc</span></div>`;
+  } else {
+    const name = r.view === 'chest' ? 'Plan chest' : r.view === 'owner' ? 'drawn by ' + OWNER : byId[r.piece].title + ' · laid out';
+    tb.innerHTML = `<div class="tb-cell tb-proj"><span>${esc(name)}</span></div>` +
+      `<div class="tb-cell tb-actions"><button data-act="back">← Back to the pile</button>${r.view !== 'chest' ? '<button data-go="chest">Plan chest</button>' : ''}${r.view !== 'owner' ? '<button data-go="drawn-by">Contact</button>' : ''}</div>`;
+  }
+}
+
+function render(r, {keepScroll = false} = {}){
+  const main = document.getElementById('main');
+  main.innerHTML = r.view === 'sheet' ? sheetView(r) : r.view === 'chest' ? chestView() : r.view === 'owner' ? ownerView() : layoutView(r);
+  strips(r);
+  titleBlock(r);
+  document.title = (r.view === 'sheet' ? `${byId[r.piece].title} · ${label(byId[r.piece], r.stage)}` : r.view === 'chest' ? 'Plan chest' : r.view === 'owner' ? 'drawn by' : byId[r.piece].title + ' · laid out') + ' · Underdrawing sketch';
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+
+function navigate(){
+  const next = parse();
+  const dir = direction(route, next);
+  if (next.view === 'sheet'){
+    if (route && route.view === 'sheet' && route.piece === next.piece && STAGES.indexOf(next.stage) > STAGES.indexOf(route.stage)) localStorage.setItem('ud_lifted', '1');
+    lastSheet = next;
+  }
+  noteOpen = false;
+  route = next;
+  const main = document.getElementById('main');
+  const old = main.firstElementChild;
+  const finish = () => {
+    render(next);
+    const v = main.firstElementChild;
+    if (v && dir !== 'none' && !reduced.matches){ v.classList.add('in-' + dir); v.addEventListener('animationend', () => v.classList.remove('in-' + dir), {once:true}); }
+    const h1 = document.getElementById('h1');
+    if (h1 && !initial) h1.focus({preventScroll:true});
+    initial = false;
+  };
+  if (timer){ clearTimeout(timer); timer = null; finish(); return; }
+  if (!old || dir === 'none' || reduced.matches){ finish(); return; }
+  old.classList.add('out-' + dir);
+  timer = setTimeout(() => { timer = null; finish(); }, dir === 'fade' ? 200 : 270);
+}
+
+/* ================= light table ================= */
+function openLight(){
+  if (!route || route.view !== 'sheet') return;
+  const p = byId[route.piece], st = stagesOf(p);
+  const el = document.getElementById('light');
+  el.innerHTML = `<button class="light-close" data-act="lightclose">Light off · Esc</button>
+    <p class="light-head">${esc(p.title)} · every sheet at once</p>
+    <div class="composite" aria-hidden="true">${st.slice().reverse().map(s => `<div class="layer">${visualFor(p, s)}</div>`).join('')}</div>
+    <div class="layers" role="group" aria-label="Go to a sheet">${st.map(s => `<button data-act="layer" data-s="${s}">${label(p, s)}</button>`).join('')}</div>`;
+  el.hidden = false; lightOpen = true;
+  el.querySelector('.light-close').focus();
+}
+function closeLight(){
+  const el = document.getElementById('light');
+  el.hidden = true; el.innerHTML = ''; lightOpen = false;
+  const b = document.querySelector('[data-act="light"]'); if (b) b.focus();
+}
+
+/* ================= events ================= */
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g){ e.preventDefault(); go(g.getAttribute('data-go')); return; }
+  const a = e.target.closest('[data-act]');
+  if (!a) return;
+  const act = a.getAttribute('data-act');
+  if (act === 'note'){ noteOpen = !noteOpen; titleBlock(route); const b = document.querySelector('[data-act="note"]'); if (b) b.focus(); }
+  else if (act === 'light') openLight();
+  else if (act === 'lightclose') closeLight();
+  else if (act === 'layer'){ const s = a.getAttribute('data-s'); closeLight(); go(route.piece + '/' + s); }
+  else if (act === 'back'){ const l = lastSheet || {piece:PIECES[0].id, stage:firstStage(PIECES[0])}; go(l.piece + '/' + l.stage); }
+  else if (act === 'opt'){ choseState[route.piece].focus = +a.getAttribute('data-i'); rerenderKeep('[data-act="opt"][data-i="' + a.getAttribute('data-i') + '"]'); }
+  else if (act === 'pick'){ const st = choseState[route.piece]; st.picked = +a.getAttribute('data-i'); st.focus = null; rerenderKeep('.verdict'); }
+  else if (act === 'toast'){
+    if (tickTimer){ clearInterval(tickTimer); tickTimer = null; }
+    else { ticks = 0; tickTimer = setInterval(() => { ticks++; const c = document.querySelector('.toy .count'); if (c) c.textContent = 'tick ' + ticks; if (ticks >= 30){ clearInterval(tickTimer); tickTimer = null; rerenderKeep('[data-act="toast"]'); } }, 600); }
+    rerenderKeep('[data-act="toast"]');
+  }
+  else if (act === 'copy'){ try { navigator.clipboard.writeText('hello@example.com'); } catch (err) {} a.textContent = 'Copied'; }
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-act="callfirst"]')){
+    callFirst = e.target.checked;
+    const st = choseState[route.piece]; if (st){ st.picked = null; st.focus = null; }
+    rerenderKeep('[data-act="callfirst"]');
+  }
+});
+function rerenderKeep(sel){
+  const y = window.scrollY;
+  render(route, {keepScroll:true});
+  window.scrollTo(0, y);
+  const fig = document.querySelector('.fig .vis, .penti');
+  document.querySelector('.sheet').classList.toggle('ticking', !!tickTimer);
+  const el = sel && document.querySelector(sel); if (el) el.focus({preventScroll:true});
+}
+
+const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+const atTop = () => window.scrollY <= 2;
+function lift(){ const p = byId[route.piece], st = stagesOf(p), n = st[st.indexOf(route.stage) + 1]; if (n) go(p.id + '/' + n); }
+function lay(){ const p = byId[route.piece], st = stagesOf(p), n = st[st.indexOf(route.stage) - 1]; if (n) go(p.id + '/' + n); }
+function side(dir){ const p = byId[route.piece], q = across(p, route.stage, dir); if (q) go(q.id + '/' + route.stage); }
+
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target.matches('input, textarea')) return;
+  if (lightOpen){ if (e.key === 'Escape'){ e.preventDefault(); closeLight(); } return; }
+  if (e.key === 'Escape'){ if (noteOpen){ noteOpen = false; titleBlock(route); } else if (route.view !== 'chest') go('chest'); return; }
+  if (route.view !== 'sheet') return;
+  const k = e.key;
+  if (k === 'j' || (k === 'ArrowDown' && atBottom())){ e.preventDefault(); lift(); }
+  else if (k === 'k' || (k === 'ArrowUp' && atTop())){ e.preventDefault(); lay(); }
+  else if (k === 'ArrowRight'){ e.preventDefault(); side(1); }
+  else if (k === 'ArrowLeft'){ e.preventDefault(); side(-1); }
+  else if (k === 'l'){ openLight(); }
+});
+
+/* swipe gestures live only on the title block */
+let sx = 0, sy = 0, swiping = false;
+const tbEl = document.getElementById('tb');
+tbEl.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; swiping = true; });
+tbEl.addEventListener('pointerup', e => {
+  if (!swiping || !route || route.view !== 'sheet') return; swiping = false;
+  const dx = e.clientX - sx, dy = e.clientY - sy;
+  if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)){ dy < 0 ? lift() : lay(); }
+  else if (Math.abs(dx) > 50){ side(dx < 0 ? 1 : -1); }
+});
+
+window.addEventListener('hashchange', navigate);
+if (!location.hash || location.hash === '#' || location.hash === '#/'){
+  history.replaceState(null, '', '#/' + PIECES[0].id + '/' + firstStage(PIECES[0]));
+}
+navigate();
+})();
+</script>
+</body>
+</html>

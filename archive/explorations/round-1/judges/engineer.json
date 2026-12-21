@@ -1,0 +1,229 @@
+{
+  "scores": [
+    {
+      "id": "studio-1",
+      "criterion_scores": [
+        { "criterion": "Buildable first version", "score": 5 },
+        { "criterion": "Maintainable as content grows", "score": 5 },
+        { "criterion": "Mobile and performance", "score": 6 },
+        { "criterion": "Accessibility and deep links", "score": 7 }
+      ],
+      "overall": 4.5,
+      "verdict": "Every sheet, chapter and thread view is a real pre-rendered URL with a thorough accessible fallback, and the contact sheet is a good metaphor-native escape hatch. But it is the heaviest build in the set (an edge-detection trace pipeline, anchor-driven match-cuts and a custom sheet-swapping controller), and both signature moments are underspecified: a bare [x, y] anchor carries no scale, so motifs of different sizes will not coincide in the match-cut or the light-table overlap, and colour threads cannot be traced at all. Per-thread anchors and hand-drawn trace overrides are then a tax on every new piece for years."
+    },
+    {
+      "id": "studio-2",
+      "criterion_scores": [
+        { "criterion": "Buildable first version", "score": 8 },
+        { "criterion": "Maintainable as content grows", "score": 9 },
+        { "criterion": "Mobile and performance", "score": 8 },
+        { "criterion": "Accessibility and deep links", "score": 8 }
+      ],
+      "overall": 8,
+      "verdict": "The smartest engineering in the set: each held object is a static page whose pile is already sorted by build-time affinity, so the signature reshuffle is a free cross-document view transition, every arrangement is a deep link, and adding work is a folder with a few fields. Its weaknesses are mild: on phones the reshuffle mostly happens behind the 'hand' sheet, the reason tags are only as good as the themes, the 'put down' state still needs its own URL, and it looks thin below about 20 pieces."
+    },
+    {
+      "id": "method-1",
+      "criterion_scores": [
+        { "criterion": "Buildable first version", "score": 7 },
+        { "criterion": "Maintainable as content grows", "score": 6 },
+        { "criterion": "Mobile and performance", "score": 7 },
+        { "criterion": "Accessibility and deep links", "score": 9 }
+      ],
+      "overall": 7,
+      "verdict": "Robust by construction: every sheet is its own page with ghost strips for context, sideways moves compare the same stage across projects, and 'Lay it out' gives a linear, printable, screen-reader-friendly version of any stack. The cost is content: every piece needs real artefacts for each stage plus key images for the light table, exactly the authoring burden that makes portfolios go stale, and on a phone one case study is five more page loads unless the reader finds 'Lay it out'."
+    },
+    {
+      "id": "method-2",
+      "criterion_scores": [
+        { "criterion": "Buildable first version", "score": 7 },
+        { "criterion": "Maintainable as content grows", "score": 7 },
+        { "criterion": "Mobile and performance", "score": 8 },
+        { "criterion": "Accessibility and deep links", "score": 7 }
+      ],
+      "overall": 7,
+      "verdict": "Tiny and fast (about 5 KB of JavaScript, fragments fetched on tap, text as the first paint), with a canonical pre-rendered page for every passage and a front-door sentence whose query phrases update themselves as work is added. But keeping up to four levels of split sentences, an open-set history and one canonical parent chain per passage in sync is the most fragile state handling of the text concepts, and deep nesting gets long on a phone and verbose in a screen reader."
+    },
+    {
+      "id": "place-1",
+      "criterion_scores": [
+        { "criterion": "Buildable first version", "score": 4 },
+        { "criterion": "Maintainable as content grows", "score": 7 },
+        { "criterion": "Mobile and performance", "score": 4 },
+        { "criterion": "Accessibility and deep links", "score": 6 }
+      ],
+      "overall": 4,
+      "verdict": "The content model is simple and the accessible fallback is good: each arrangement is marked up as ordered 'close to this' lists and every piece has a server-rendered URL. But the concept is its hardest part: a perspective layout engine that re-sorts about 25 image flats on every tap, with distant pieces as tiny, hazy targets on a portrait phone, pinch and pull-down gestures that fight zoom and refresh, and one URL serving two states. Visitors lose their bearings exactly when the motion happens."
+    },
+    {
+      "id": "place-2",
+      "criterion_scores": [
+        { "criterion": "Buildable first version", "score": 8 },
+        { "criterion": "Maintainable as content grows", "score": 8 },
+        { "criterion": "Mobile and performance", "score": 8 },
+        { "criterion": "Accessibility and deep links", "score": 9 }
+      ],
+      "overall": 8.5,
+      "verdict": "The content model is the navigation: one markdown file split by layer headings yields the shaft, its chambers, the sideways tunnels, the layer walks and a projects-by-stages Dig map that is both the full index and the screen-reader equivalent. It all works without JavaScript, and an upright phone is already a shaft. The risks are presentational rather than technical: on desktop the land scrolls sideways, which mouse-wheel users won't find without strong cues, and fixed layers can make case studies formulaic."
+    },
+    {
+      "id": "association-1",
+      "criterion_scores": [
+        { "criterion": "Buildable first version", "score": 5 },
+        { "criterion": "Maintainable as content grows", "score": 6 },
+        { "criterion": "Mobile and performance", "score": 6 },
+        { "criterion": "Accessibility and deep links", "score": 8 }
+      ],
+      "overall": 5,
+      "verdict": "It degrades gracefully: every frame is a static page, every loupe is a named link repeated on an end card, details have their own URLs, and a hard cut is still valid film grammar where view transitions are missing. But the signature morph rests on fiddly cross-document view-transition choreography (matching names across pages, landing scroll, image decode timing), every piece needs details circled and rhymes authored in a custom studio tool whose coordinates break when images change, and full-bleed frames plus prerendering are heavy on metered phones."
+    },
+    {
+      "id": "association-2",
+      "criterion_scores": [
+        { "criterion": "Buildable first version", "score": 8 },
+        { "criterion": "Maintainable as content grows", "score": 7 },
+        { "criterion": "Mobile and performance", "score": 9 },
+        { "criterion": "Accessibility and deep links", "score": 8 }
+      ],
+      "overall": 7.5,
+      "verdict": "A lean, phone-native build: about 8 KB of JavaScript, 3 KB fragments, ordinary markdown links as tangents, two inline levels before 'step inside' becomes a real page, and a precise 'you were here' return that makes wandering safe. The weak spots are findability at scale, since beyond the main clause, the three best projects and the concordance nothing lists everything, and mid-sentence paragraph splitting that has to be proven with VoiceOver and TalkBack."
+    },
+    {
+      "id": "state-1",
+      "criterion_scores": [
+        { "criterion": "Buildable first version", "score": 6 },
+        { "criterion": "Maintainable as content grows", "score": 7 },
+        { "criterion": "Mobile and performance", "score": 7 },
+        { "criterion": "Accessibility and deep links", "score": 7 }
+      ],
+      "overall": 6,
+      "verdict": "Cheap for what it does and light to maintain: an inline head script lights the page before first paint, 96 palettes are interpolated and contrast-checked at build, the day strip is a native range input, and new work places itself by rank. But clock-driven behaviour is hard to test and debug for years (time zones, daylight saving, a front door that differs by the minute), automatic fragment crops can leak client details, and a recruiter several time zones away will routinely arrive in the owner's evening or night and meet art or a dream instead of the work."
+    },
+    {
+      "id": "state-2",
+      "criterion_scores": [
+        { "criterion": "Buildable first version", "score": 9 },
+        { "criterion": "Maintainable as content grows", "score": 7 },
+        { "criterion": "Mobile and performance", "score": 8 },
+        { "criterion": "Accessibility and deep links", "score": 8 }
+      ],
+      "overall": 6.5,
+      "verdict": "The easiest and sturdiest build in the set: an editorial site whose drift layer is CSS grid, two markdown directives and date-overlap 'meanwhile' pairings, all deep-linkable with ?drift and ?trail. But the default state is a ranked list of projects with next and previous, a conventional portfolio in all but name, so the organic layer the brief asks for is optional and, by the concept's own admission, many visitors will never switch it on."
+    },
+    {
+      "id": "voice-1",
+      "criterion_scores": [
+        { "criterion": "Buildable first version", "score": 6 },
+        { "criterion": "Maintainable as content grows", "score": 5 },
+        { "criterion": "Mobile and performance", "score": 7 },
+        { "criterion": "Accessibility and deep links", "score": 7 }
+      ],
+      "overall": 5.5,
+      "verdict": "Sturdy underneath (every thought is a complete static page, interjections are real buttons and links, deep links open fully unrolled) and the most brief-faithful of the text concepts. But one to four sentences per tap is slow reading, a seven-control bar is heavy chrome on a phone, and every piece needs breaths, a door, a bridge, tags and a place in the 'and then?' chain, an authoring load that grows heavier every year."
+    },
+    {
+      "id": "voice-2",
+      "criterion_scores": [
+        { "criterion": "Buildable first version", "score": 8 },
+        { "criterion": "Maintainable as content grows", "score": 8 },
+        { "criterion": "Mobile and performance", "score": 9 },
+        { "criterion": "Accessibility and deep links", "score": 8 }
+      ],
+      "overall": 7.5,
+      "verdict": "Sturdy architecture: one static page per entry with slips as an enhancement, a few-KB look-up index that resolves 'projects', 'cv' and 'hire', A–Z and part-of-speech listings that add up to a complete index, and build-time auto-linking so new words enrich old entries. The risks are auto-links on common headwords like 'simple' or 'blue' spreading everywhere unless capped, an accessible combobox that is easy to get wrong, and labels like 'n.' that most screen readers will not expand from an abbr title."
+    }
+  ],
+  "top_three": ["place-2", "studio-2", "voice-2"],
+  "steal_worthy": [
+    {
+      "from_id": "studio-2",
+      "idea": "Pre-sorted static pages plus cross-document view transitions: each focused item is its own page whose related list is already ordered at build time, and a view-transition-name per item lets the browser animate every item from its old slot to its new one.",
+      "why": "Every arrangement gets a real URL, it works without JavaScript, it needs no client state, and the motion is free; any concept that rearranges related work (the valley in place-1, for one) should be built this way."
+    },
+    {
+      "from_id": "place-2",
+      "idea": "The Dig map: a build-generated table of projects against process stages in which every cell is a link or an honest 'no chamber' note.",
+      "why": "One generated artefact serves as the complete index, the recruiter's skim view, the screen-reader equivalent of a visual map and a visible audit of content gaps."
+    },
+    {
+      "from_id": "place-2",
+      "idea": "Move sideways at the same depth (tunnels here, 'how I chose elsewhere' in method-1): from any stage of one project, jump straight to the same stage of the next.",
+      "why": "It is only links computed from section headings, yet it lets a client compare how this person researches or decides across projects, which no conventional portfolio offers."
+    },
+    {
+      "from_id": "method-1",
+      "idea": "'Lay it out': one control that renders any experimental view as a single linear, printable page, outcome-first or origin-first.",
+      "why": "It guarantees a fast reading path for recruiters, screen readers, reader mode and print whatever the metaphor, which makes bolder navigation safe to ship."
+    },
+    {
+      "from_id": "method-2",
+      "idea": "Query phrases in the front-door copy, such as [[my best work|list:rank<=3]], resolved at build and joined with Intl.ListFormat.",
+      "why": "The most visible text on the site rewrites itself when work is added, so the front door never goes stale between redesigns."
+    },
+    {
+      "from_id": "method-2",
+      "idea": "'Keep this': a print stylesheet that typesets exactly what is currently open as a numbered brief with URLs as footnotes.",
+      "why": "A few dozen lines of CSS turn a wander into something a hiring manager can forward to their team."
+    },
+    {
+      "from_id": "association-2",
+      "idea": "'You were here': coming back from a tangent restores scroll, reopens what was open and briefly highlights the phrase you left from.",
+      "why": "Precise return is what makes organic, digressive navigation feel safe, and it costs little with history.state and sessionStorage."
+    },
+    {
+      "from_id": "association-1",
+      "idea": "A dev-only studio page where the owner clicks an image to place a detail (x, y, radius) and picks its destination, writing the frontmatter, backed by build-generated reverse links and an orphan report.",
+      "why": "It turns the most error-prone authoring in any anchor-based concept into a ten-second click and keeps the link graph healthy as content grows."
+    },
+    {
+      "from_id": "association-1",
+      "idea": "An end card on every piece listing all its connections in and out as plain text links with their reasons.",
+      "why": "Nothing depends on spotting a ring, a line or a hover state, so touch, keyboard and screen-reader users get every route."
+    },
+    {
+      "from_id": "voice-2",
+      "idea": "Look-up with aliases and honest misses over a few-KB static index, so 'projects', 'cv', 'hire' and 'contact' all land in the right place.",
+      "why": "A typed escape hatch that fits any metaphor and catches the hurried visitor who would otherwise hunt for a menu."
+    },
+    {
+      "from_id": "voice-1",
+      "idea": "/short as an in-world recruiter landing the owner can print on a CV, and /heard?t=... turning a visit into a forwardable reading list.",
+      "why": "Each costs one static page, and together they give the 90-second visitor a direct door and the team behind them a shareable record."
+    },
+    {
+      "from_id": "state-2",
+      "idea": "'Meanwhile' notes computed from date overlaps between projects and art or play, with an exclude list.",
+      "why": "It cross-links work and personal practice with zero authoring and keeps growing on its own as content is added."
+    },
+    {
+      "from_id": "state-1",
+      "idea": "Palettes interpolated in OKLCH at build, with an automated contrast check that fails the build, applied by a tiny inline head script before first paint.",
+      "why": "Any concept with moods, themes or a dark mode gets guaranteed legibility and no flash of the wrong theme."
+    },
+    {
+      "from_id": "studio-1",
+      "idea": "The contact sheet: every piece as a numbered frame with the owner's picks circled, frames already seen ticked in localStorage and an arrow on the current piece, at a bookmarkable URL.",
+      "why": "A metaphor-native index that is at once the recruiter route, the orientation map and the 'what have I missed' list."
+    },
+    {
+      "from_id": "place-1",
+      "idea": "Fixed bearings: while distances re-sort around whatever is in focus, each region keeps a fixed direction on screen.",
+      "why": "Any layout that rearranges itself needs one invariant so visitors can build spatial memory; it is the cheapest cure for the disorientation dynamic arrangements cause."
+    }
+  ],
+  "warnings": [
+    "Build plain linked HTML first: every state (piece, chapter, arrangement, open aside, hour) must be a pre-rendered URL that reads well with JavaScript off, with view transitions and islands as enhancement only. Test in a browser without cross-document view transitions; context strips, related lists and trails, not animation, must carry the meaning.",
+    "Avoid a hand-rolled client router unless in-page swaps are truly needed; if they are, keep history, focus, document title and scroll restoration in one module and test back, forward, refresh, open-in-new-tab and cold deep-link entry for every state. Never let one URL render two different states.",
+    "Keep the required authoring per piece tiny: title, kind, year, a one-line outcome and images with alt text. Make every metaphor-specific field (anchors, breaths, stage artefacts, doors, cuts, reasons) optional with a sensible default, because each required field is a tax paid on every piece for years and is the usual reason portfolios go stale.",
+    "Validate content at build: schemas with required alt text, enums for kinds, layers or stages, cross-references that fail the build when broken, and a report of orphans and single-use tags, because a typo in a free-text thread or theme name silently forks it.",
+    "Anything anchored to an image (motif points, loupes, crops) needs a box or radius in normalised coordinates, tied to the specific image file so the build flags it when the image is replaced; a bare [x, y] cannot scale-align two motifs. Give the owner a dev-only click-to-place tool instead of hand-typed coordinates.",
+    "Enforce a performance budget in CI and test on a real mid-range Android phone and an older iPhone: text-first largest paint under about 2.5 s on throttled 4G, deferred JavaScript under about 30 KB, AVIF or WebP with srcset and lazy loading, no stacked blend modes or filters over large images by default, and prefetching or prerendering only the single most likely next destination.",
+    "Never fight the platform: no scroll-jacking, no capturing the mouse wheel, no intercepting pinch (it blocks zoom), no pull-down gestures at the top of a page (they fight pull-to-refresh) and no long-press peeks (they fight the system menu). Keep custom gestures on a dedicated control and give each one a visible button.",
+    "The recruiter route must be visible on the first screen at 360 px wide from every entry point, labelled in plain words as well as in the metaphor, and backed by a bookmarkable plain index URL; every case study must open with a 30 to 90 second summary block.",
+    "Respect prefers-reduced-motion with instant swaps or short crossfades, keep transitions under about 700 ms and never let them block input or reading, and give any repeating or auto-advancing animation a pause control. Keep body text on solid, high-contrast surfaces, never on translucency, haze, texture or time-of-day colour, with contrast checked automatically.",
+    "After any in-page change, move focus to the new heading and restore it on return, keep live-region announcements short, and test with VoiceOver on iOS and TalkBack on Android, not only desktop screen readers. Don't rely on abbr titles, colour, opacity or handwriting fonts to carry meaning.",
+    "Automatic relationships need human override: auto-crops, auto-links, date pairings and affinity reasons can leak NDA detail or put a client project beside something off-key, so give the owner exclude lists, manual pins and a preview before publishing.",
+    "Design the thin version first: the first release may hold 6 to 10 pieces, so piles, valleys, days, lands and dictionaries must look intentional when sparse. Anything driven by the clock or by a visitor's history must be overridable for testing (for example ?at=0300) and must never change what a shared URL shows.",
+    "Keep the stack boring (static Astro, content collections, small vanilla TypeScript islands, Sharp) with few, pinned dependencies so an AI assistant can keep it running for years, and ship the core loop and the escape hatch first, adding flourishes such as light tables, montages, dreams and sound later behind flags."
+  ]
+}
